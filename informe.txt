@@ -1,0 +1,2360 @@
+SISTEMA DE PAGOS DE SALARIOS DEL PERSONAL DEL MAGISTERIO DE EDUCACIÓN
+
+
+ÍNDICE
+1. Capítulo I: Marco Referencial	6
+1.1. Introducción	6
+1.2. Contexto Actual	6
+1.2.1. Descripción del sistema vigente	6
+1.2.2. Proceso de pago de salarios	7
+1.2.3. Limitaciones Técnicas y Operativas	8
+1.2.4. Indicadores de Desempeño Estimados	9
+1.3. Problema	9
+1.3.1. Planteamiento del Problema	9
+1.3.2. Formulación del Problema	11
+1.4. Objetivos	11
+1.4.1. Objetivo General	11
+1.4.2. Objetivos Específicos	11
+1.5. Justificación	12
+1.5.1. Justificación Técnica	12
+1.5.2. Justificación Operativa	13
+1.5.3. Justificación Económica	14
+1.5.4. Justificación Social	14
+2. Capítulo II: Marco Teórico	15
+2.1. Fundamentos de Ingeniería de Software	15
+2.2. Proceso de Software	15
+2.2.1. Modelo en Cascada	15
+2.2.2. Calidad del Software	17
+2.3. Tecnologías de Referencia	22
+2.3.1. PHP (Hypertext Preprocessor)	22
+2.3.2. MySQL	22
+2.3.3. XAMPP	22
+2.4. Normativa Aplicable	22
+2.4.1. Legislación Laboral del Magisterio	22
+2.4.2. Ley de Protección de Datos Personales	23
+2.5. Ministerio de educación	23
+3. Capítulo III: Metodología	26
+3.1. Selección del modelo de proceso	26
+3.2. Fases del proyecto y entregables	26
+3.3. Gestión del proyecto	27
+4. Capítulo IV: Ingeniería de Requerimientos	28
+4.1. Comunicación con los Stakeholders	28
+4.1.1. Identificación de Stakeholders	28
+4.2. Indagación de Requerimientos	28
+4.2.1. Técnicas Aplicadas	28
+4.3. Requerimientos obtenidos	29
+4.4. Despliegue de la Función de Calidad (DFC)	30
+4.4.1. Requerimientos Normales (RN)	30
+4.4.2. Requerimientos Esperados RE	31
+4.4.3. Requerimientos Emocionantes RC	31
+4.5. Especificación de Requisitos del Sistema	32
+4.5.1. Requisitos Funcionales	32
+4.5.2. Requisitos No Funcionales Específicos	34
+4.6. Validación de Requerimientos	35
+4.6.1. Criterios de Validación	35
+4.6.2. Matriz de Trazabilidad	36
+5. Capítulo V: Modelado de requerimientos	38
+5.1. Modelado basado en escenarios	38
+5.1.1. Caso de Uso: Procesar Nómina Masiva (CU-01)	38
+5.1.2. Caso de Uso: Configurar Reglas Normativas (CU-02)	40
+5.1.3. Caso de Uso: Autorizar y Generar Archivo SIGEP (CU-03)	42
+5.1.4. Caso de Uso: Consultar Boleta de Pago Detallada (CU-04)	44
+5.1.5. Diagrama de Casos de Uso	46
+5.1.6. Modelo de la interfaz de usuario	46
+5.2. Modelo de Flujo	46
+5.2.1. Diagrama de Flujo de Datos (DFD) - Nivel 0	46
+5.2.2. Diagrama de Flujo de Datos (DFD) - Nivel 1	49
+5.3. Modelo de Comportamiento	52
+5.3.1. Diagrama de Estados: Proceso de Nómina	52
+5.3.2. Diagrama de Estados: Empleado en Sistema de Nómina	54
+5.3.3. Diagrama de Estados: Regla normativa	55
+5.4. Modelado basado en clases	55
+5.4.1. Identificacion y definicion de clases	55
+5.4.2. Especificación de Atributos y Operaciones	56
+5.4.3. Asociaciones y Dependencias	56
+5.4.4. Validación de Responsabilidades: Modelado CRC	57
+5.4.5. Modelado de Colaboración: Diagrama de Secuencia	58
+6. Capítulo VI: Diseño de arquitectura	60
+6.1. Diseño de la arquitectura	60
+6.1.1. Estilo Arquitectónico: Arquitectura de tres capas	60
+6.1.2. Diagrama de Contexto Arquitectónico	60
+6.1.3. Diagrama Arquitectónico	61
+6.1.4. Justificación de la Arquitectura	61
+6.2. Diseño  del Almacén de datos	62
+6.2.1. Diseño Físico de la Base de Datos	62
+6.2.2. Modelo Entidad-Relación (MER)	63
+6.3. Diseño de la Interfaz	63
+6.3.1. Modelo de navegción	63
+6.3.2. Prototipado y mockups clave	64
+6.4. Diseño de la implementación y configuración	65
+6.4.1. Plataforma Tecnológica	65
+6.5. Plan y casos de pruebas	66
+6.5.1. Estrategia de Pruebas	66
+6.5.2. Casos de Pruebas Críticos	67
+6.5.3. Prueba de Regresión	68
+7. Capítulo VII: Diseño a nivel de componentes	69
+7.1. Definición de componentes	69
+7.2. Especificación detallada del componente CoreCálculo	69
+7.2.1. Identificación del componente	69
+7.2.2. Especificación de la interfaz	69
+7.2.3. Diseño procedimental detallado	70
+7.2.4. Fuentes persistentes de datos	71
+7.2.5. Modelo de comportamiento	72
+7.2.6. Diagrama de estados	73
+7.2.7. Diagrama de Despliegue	73
+7.2.8. Reutilización y diseño basado en componentes	73
+7.3. Especificación Detallada del Componente GestorDatos	74
+7.3.1. Identificación del componente	74
+7.3.2. Especificación de la interfaz	74
+7.3.3. Diseño procedimental detallado	74
+7.3.4. Fuentes persistentes de datos	75
+7.3.5. modelo de comportamiento	76
+7.3.6. Diagrama de estados	76
+7.3.7. Diagrama de Despliegue	76
+7.3.8. Reutilización y diseño basado en componentes	76
+7.4. Especificación Detallada del Componente Integración	76
+7.4.1. Identificación del componente	76
+7.4.2. Especificación de la interfaz	77
+7.4.3. Diseño procedimental detallado	77
+7.4.4. Fuentes persistentes de datos	78
+7.4.5. modelo de comportamiento	79
+7.4.6. Diagrama de estados	79
+7.4.7. Diagrama de Despliegue	79
+7.4.8. Reutilización y diseño basado en componentes	79
+8. Capitulo VIII: Diseño de la interfaz de usuario	80
+8.1. Análisis de la interfaz	80
+8.1.1. Análisis del usuario	80
+8.1.2. Análisis de la Tarea	80
+8.1.3. Análisis del ambiente	83
+8.2. Modelos de la Interfaz	83
+8.3. Principios de diseño aplicados	83
+Regla 1: Dejar el Control al Usuario (Libertad)	83
+Regla 2: Reducir la Carga de Memoria (Simplicidad)	84
+Regla 3: Hacer la Interfaz Consistente	84
+8.4. Diseño detallado de la interfaz	84
+Plantilla de Pantalla: "Procesar Nómina Mensual"	84
+Diseño para Manejo de Errores	84
+8.5. Prototipo y evaluación	85
+8.5.1. Prototipo	85
+8.5.2. Evaluación	85
+9. Capítulo XV: Implementación	86
+9.1. Entorno de Desarrollo y Configuración	86
+9.1.1. Configuración del Servidor Local	86
+9.1.2. Herramientas de Desarrollo	86
+9.1.3. Control de Versiones	86
+9.2. Desarrollo de la Capa de Datos (Capa 3)	86
+9.2.1. Creación de la Base de Datos	86
+9.2.2. Implementación de Tablas	86
+9.2.3. Carga Inicial de Datos	86
+9.3. Implementación de Componentes (Capa 2)	87
+9.3.1. Implementación del GestorDatos (C7.2)	87
+9.3.2. Implementación del CoreCálculo (C7.1)	87
+9.3.3. Implementación del GeneradorInterfazSIGEP (C7.3)	87
+9.4. Implementación de la Interfaz de Usuario (Capa 1)	87
+9.4.1. Configuración de la Aplicación Vue.js	87
+9.4.2. Desarrollo de la Interfaz del Administrador	87
+9.4.3. Desarrollo de la Interfaz del Docente	87
+9.5. Integración del Sistema	88
+9.5.1. Conexión Backend-Frontend	88
+9.5.2. Pruebas de Humo (Smoke Testing)	88
+10. Capítulo XV: Conclusiones y Recomendaciones	89
+10.1. Conclusiones del proyecto	89
+10.1.1. Cumplimiento de los Objetivos y requisitos	89
+10.1.2. Logros del Diseño Arquitectónico	89
+10.1.3. Logros de Usabilidad	89
+10.2. Recomendaciones	90
+11. Bibliografía	91
+12. Anexos	91
+
+
+
+
+
+
+
+Complementar más ………………………………………………………………………
+No me convence ……………………………………………………………………….
+Gráficos .. …………………………………………………………….
+
+
+
+Cpítulo I: Marco Referencial
+Introducción
+El Magisterio de Educación en Bolivia constituye un pilar fundamental del sistema educativo nacional, compuesto por más de 120,000 docentes y personal administrativo distribuidos en todo el territorio. La gestión eficiente, precisa y transparente del pago de sus remuneraciones no solo es una obligación legal, sino un acto de justicia institucional.
+Actualmente, este proceso se realiza mediante el Sistema Unificado de Gestión de Personal y Escalafón del Sector Educación (UGPSEP-SI), implementado en 2014. Si bien dicho sistema logró la centralización de la información del personal, su arquitectura tecnológica obsoleta, procesos manuales críticos y falta de alineamiento con la normativa fiscal y laboral vigente han generado retrasos, errores y desconfianza en los destinatarios finales: los docentes. 
+#Falta
+Contexto Actual 
+Descripción del sistema vigente
+El proceso de pago de salarios al personal del Magisterio de Educación en Bolivia no está centralizado en un único sistema, sino que se ejecuta mediante un flujo fragmentado entre dos plataformas oficiales:
+
+UGPSEP-SI (Sistema Unificado de Gestión de Personal y Escalafón del Sector Educación):   Es el sistema interno y de backend del Ministerio de Educación. Su función principal es la gestión de recursos humanos: almacenar, actualizar y administrar el Registro Docente Administrativo (RDA), el Escalafón, y las planillas de personal. 
+
+Es un sistema cliente-servidor con arquitectura monolítica, desarrollado bajo el ecosistema Microsoft (.NET, IIS/10.0, SQL Server), y accesible únicamente desde la red interna del Ministerio de Educación. Su interfaz de usuario, aunque construida con tecnologías modernas como Vue.js, opera como una aplicación de escritorio embebida en navegador, sin verdadera arquitectura web. Si bien está diseñado para realizar los cálculos de liquidación, en la práctica, su motor de cálculo es inflexible o está desactualizado, forzando al personal a realizar la liquidación externamente.
+
+
+SISEP: Es el portal web de acceso público que opera como interfaz para el docente. Permite al personal del Magisterio consultar y certificar sus boletas de pago e historial de trámites, visualizando los resultados de la nómina que han sido previamente cargados en el UGPSEP-SI.
+
+SIGEP: Es el cerebro contable y sistema rector del Ministerio de Economía y Finanzas Públicas.
+
+Recibe los archivos de salida (CSV) generados por el UGPSEP-SI para la ejecución del gasto. Es la plataforma que, una vez aprobado el presupuesto, ejecuta el desembolso real de los salarios desde el Tesoro General de la Nación (TGN) a las cuentas de los docentes.
+
+Proceso de pago de salarios
+El ciclo mensual de nómina sigue el siguiente flujo descentralizado y propenso a errores, con fuerte dependencia de la intervención manual:
+
+Ingesta de datos.- Los administradores ingresan o actualizan datos del personal (asistencias, licencias, cambios de categoría, etc.) en UGPSEP-SI mediante formularios manuales, manteniendo actualizado el RDA (Registro Docente Administrativo).
+
+Cálculo externo: Con los datos extraídos de UGPSEP-SI, el personal de nóminas realiza el cálculo completo en hojas de cálculo, aplicando: Escalafón salarial vigente, bonos por antigüedad y zona rural, descuentos obligatorios  y RC-IVA (Ley 843).
+
+Carga manual de resultados: Los montos calculados se ingresan nuevamente en UGPSEP-SI para registrar el resultado oficial de la liquidación y generar los datos para la posterior visualización como “boletas de pago”.
+
+Generación de archivo para SIGEP: Se exporta un archivo (CSV o similar) con los montos netos finales a pagar, y este se carga manualmente en el SIGEP por la Unidad Financiera. Este paso es la base para la ejecución presupuestaria del pago real.
+
+Visualización y consulta: Los docentes deben seguir los pasos para acceder a la boleta a través del portal SISEP:
+
+Ingreso al sistema.
+
+Ingreso a “mis documentos” (o módulo de consulta).
+
+Para poder visualizar las boletas de pago e imprimirlas, se ingresa al “pago de boletas mensual” y se debe buscar la fecha y mes que se desea.
+
+Se logra visualizar la boleta de pago y algunos datos del usuario y si se desea se puede imprimir.
+
+
+
+Limitaciones Técnicas y Operativas
+
+Categoría
+Limitaciones
+Técnicas
+Curva de aprendizaje prolongada para nuevos usuarios sin ningún manual de usuario para entender las distintas opciones que tiene dicho sistema.
+Dificultad con las actualizaciones y el mantenimiento
+Alta propensión a errores humanos en la digitación sin opción a rectificar sin sanción.
+Dificultades para adaptarse a cambios normativos.
+Problemas de interoperabilidad con otros sistemas gubernamentales: no existe integración directa entre UGPSEP-SI y SIGEP; todo se transfiere manualmente. 
+Operativas
+Ciclos de nómina que exceden los plazos establecidos.
+Discrepancias en liquidaciones por actualizaciones normativas.
+Falta de homogenización en la información almacenada
+Dependencia de personal especializado para operaciones críticas.
+duplicación de digitación
+Dependencia de personal especializado para operaciones críticas
+
+
+Indicadores de Desempeño Estimados
+
+Tiempo promedio de procesamiento de nómina: 12–18 días hábiles.
+Tasa de errores en liquidaciones: 6–10% mensual.
+Satisfacción del usuario interno: baja a media.
+Capacidad de respuesta a cambios normativos: 4–6 semanas.
+
+Problema
+Planteamiento del Problema
+La gestión del pago de salarios al personal del Magisterio de Educación se realiza actualmente mediante dos plataformas clave del Ministerio de Educación, el UGPSEP-SI y su portal asociado SISEP, y requiere la interfaz obligatoria del SIGEP del Ministerio de Economía. 
+En conjunto, los sistemas del Ministerio de Educación (UGPSEP-SI y SISEP) conforman la plataforma operativa encargada de concentrar datos del personal, procesar nóminas, calcular haberes, aplicar descuentos y generar liquidaciones mensuales. Sin embargo, pese a haber cumplido una función esencial durante muchos años, hoy evidencian limitaciones críticas que afectan la confiabilidad, eficiencia y transparencia del proceso salarial.
+En primer lugar, la arquitectura tecnológica del UGPSEP-SI, que actúa como sistema de soporte administrativo, es antigua, monolítica y difícil de mantener. Su diseño no modular impide una integración fluida con otros sistemas estatales, como el SIGEP, y limita la capacidad de adaptación frente a cambios institucionales o normativos. La mayor parte de la información debe ser gestionada manualmente por operadores, lo que incrementa el riesgo de inconsistencias, duplicidad de datos y errores administrativos en la preparación de la planilla.
+Por su parte, el módulo de liquidación de haberes del UGPSEP-SI (a menudo conocido como el módulo de cálculo del SISEP), presenta fallas estructurales. El sistema no permite actualizar de forma ágil las fórmulas de cálculo ante modificaciones en leyes, reglamentos u órdenes ministeriales. Como consecuencia, se ha documentado que el personal administrativo debe recurrir a hojas de cálculo externas para procesar la nómina, lo cual genera discrepancias recurrentes en las liquidaciones de sueldo, especialmente en casos de: Nuevas bonificaciones o descuentos, cambios en escalafón o carga horaria, reajustes salariales, incorporaciones o retiros del personal.
+Este desfase entre la normativa vigente y la capacidad del sistema para procesarla genera retrasos, errores en los montos liquidados y la necesidad de realizar reajustes posteriores, incrementando la carga de trabajo en las áreas administrativas.
+Otro problema central es que el sistema de gestión de personal (UGPSEP-SI) y el sistema de ejecución presupuestaria (SIGEP) no operan como un sistema integrado. Esta falta de interoperabilidad provoca: Retrasos en la sincronización de datos, registros desactualizados o incompletos, mayor margen de error en las nóminas, particularmente en la transferencia al SIGEP y dificultad para auditar o rastrear inconsistencias a través de los sistemas.
+Adicionalmente, el portal SISEP no ofrece herramientas modernas de consulta para el personal del Magisterio. Docentes y administrativos no pueden visualizar fácilmente sus boletas, deducciones o historial salarial, lo que genera un volumen elevado de consultas presenciales y desconfianza en el proceso.
+Finalmente, ambos sistemas (UGPSEP-SI y SISEP) sufren de tecnología obsoleta, documentación insuficiente y dependencia del conocimiento de personal antiguo, lo que convierte cada modificación, corrección o ampliación en un proceso costoso, lento y con alto riesgo de introducir más fallas.
+Estas deficiencias justifican la necesidad de desarrollar una solución moderna, integrada y confiable para la gestión salarial del Magisterio de Educación.
+
+Formulación del Problema
+¿Cómo diseñar e implementar un sistema de pagos de salarios para el Magisterio de Educación que integre de manera confiable las reglas y cálculos normativos, supere las limitaciones tecnológicas y operativas del UGPSEP-SI y el portal SISEP, garantice la compatibilidad de las salidas con el SIGEP, y permita un procesamiento salarial eficiente, transparente, exacto y sostenible en el tiempo?
+
+Objetivos
+Objetivo General
+Diseñar e implementar un sistema de pagos de salarios para el personal del Magisterio de Educación, basado en principios de ingeniería de software rigurosa, que automatice el cálculo normativo, genere salidas compatibles con SIGEP y proporcione un portal de consulta integrado reemplazando y mejorando la funcionalidad de UGPSEP-SI y SISEP.
+Objetivos Específicos
+
+Modelar los requerimientos del sistema mediante las cuatro perspectivas definidas por Pressman, incorporando la normativa boliviana vigente.
+
+Diseñar una arquitectura de software robusta basada en estilos reconocidos, que garantice baja acoplamiento, alta cohesión y capacidad de evolución ante cambios normativos.
+
+Aplicar patrones de diseño validados para lograr un sistema mantenible, extensible y alineado con buenas prácticas de la industria.
+
+Desarrollar una interfaz de usuario centrada, siguiendo las Tres Reglas Doradas de Mandel y el proceso iterativo de diseño de Pressman, validada con prototipos y pruebas de usabilidad.
+
+Implementar mecanismos de trazabilidad y auditoría que registren quién ejecutó cada corrida de nómina, con qué normativa y qué resultados se obtuvieron, asegurando conformidad con los estándares de transparencia gubernamental.
+
+Generar salidas compatibles con SIGEP en formato CSV estructurado, conforme a las especificaciones del Ministerio de Economía, y reemplazar la funcionalidad de visualización de SISEP/UGPSEP-SI mediante un portal de consulta seguro y desglosado para el docente. 
+
+Justificación
+Justificación Técnica
+El actual flujo de pago del Magisterio de Educación carece de un motor de cálculo integrado, dependiendo de hojas de cálculo externas para aplicar la normativa boliviana. Esto provoca:
+
+Falta de automatización: cada cambio normativo requiere actualización manual de fórmulas en múltiples archivos.
+
+Ausencia de validación en tiempo real: no se verifican umbrales
+
+Nula trazabilidad: no se registra qué versión de la normativa se usó, quién ejecutó el cálculo ni con qué datos de entrada.
+
+Fragilidad técnica: una fórmula mal escrita en Excel puede afectar a miles de docentes sin detección inmediata.
+
+El sistema propuesto resuelve estas limitaciones mediante:
+
+Un motor de cálculo normativo automatizado, basado en reglas configurables.
+
+Validación integrada de todos los parámetros salariales antes de la ejecución.
+
+Auditoría completa de cada corrida de nómina (usuario, normativa, datos, resultados).
+
+Arquitectura modular que permite actualizar la lógica de cálculo sin afectar el resto del sistema.
+
+Este enfoque eleva el estándar técnico del sistema de pagos estatal a niveles de software de misión crítica, alineado con las buenas prácticas de la ingeniería de software.
+
+
+Justificación Operativa
+El proceso actual genera sobrecarga administrativa, errores recurrentes y desconfianza institucional:
+Los administradores dedican hasta 18 días hábiles al mes en tareas manuales de cálculo, validación y corrección.
+
+La tasa de error del 6–10% obliga a procesos de rectificación que consumen recursos adicionales.
+
+Los docentes no pueden acceder a un desglose comprensible de su salario, lo que genera consultas repetitivas y descontento.
+
+La dependencia de personal especializado crea cuellos de botella: si el administrador clave no está disponible, el proceso se detiene.
+
+El nuevo sistema optimiza radicalmente los flujos operativos al:
+
+Reducir el tiempo de procesamiento de 18 a ≤5 días hábiles.
+
+Eliminar errores de cálculo mediante reglas automatizadas y validación cruzada.
+
+Automatizar la generación de boletas desglosadas, accesibles al docente mediante autenticación segura.
+
+Permitir la operación descentralizada: cualquier administrador autorizado puede ejecutar la nómina sin conocimientos de Excel.
+
+Esto no solo mejora la eficiencia, sino que restaura la confianza en la institución mediante transparencia y exactitud.
+
+Justificación Económica
+Aunque requiere inversión inicial, el proyecto generará importantes ahorros y eficiencias:
+
+Reducción de costos por reprocesos y correcciones de errores
+Disminución de horas-hombre dedicadas a procesos manuales
+Optimización en el uso de recursos administrativos
+Minimización de sanciones o multas por incumplimiento de plazos legales que cometieron los administrativos pero los maestros son los que pagan.
+
+Justificación Social
+
+Como institución pública, el Magisterio tiene la obligación de garantizar servicios eficientes y transparentes:
+
+Mejora en la calidad de vida laboral del personal
+Transparencia en los procesos de pago y cálculo salarial
+Fortalecimiento de la confianza institucional
+Cumplimiento de la responsabilidad social como empleador
+Justicia salarial
+
+
+
+
+
+
+
+
+
+
+
+
+
+Capítulo II: Marco Teórico
+Fundamentos de Ingeniería de Software
+Según Roger S. Pressman, la Ingeniería de Software se define como la aplicación de un enfoque sistemático, disciplinado y cuantificable al desarrollo, operación y mantenimiento del software. En otras palabras, busca que la creación de programas no sea un arte improvisado, sino un proceso controlado y medible que garantice calidad y confiabilidad
+Proceso de Software
+Modelo en Cascada
+
+La primera descripción formal de la metodología de cascada fue elaborada en el artículo de Winston W. Royce en 1970 sobre la gestión de desarrollo de software. Aun así se considera que el método de cascada se originó en la fabricación y la construcción. De ahí viene que de acuerdo con este modelo no se puede volver a la fase anterior. Es decir, una vez que alguna pieza de producto sale de la máquina, no lo puedes resetear. Y también, que cada fase tiene que completarse en una secuencia predeterminada. No se puede hacer el techo de una casa, si aún no tiene cimientos. 
+
+Hoy en día, el modelo cascada no solo se utiliza en los proyectos de construcción o en la fabricación. Por ejemplo, se aplica con bastante frecuencia en el ciclo de vida de proyectos relacionados con el desarrollo de sistemas (SDLC) para proyectos de ingeniería de software y TI. En este artículo lo vamos a ver principalmente desde esta perspectiva, pero tenga en cuenta que el concepto básico se adapta a cualquier tipo de proyecto. 
+
+
+
+
+Podemos dividir el modelo cascada o waterfall en varias fases. Es posible que diferentes expertos unan las fases o que les denominan de otra manera, pero el proceso siempre va a ser el mismo:
+Requisitos
+Como ya se hace mención es la fase más importante. Durante esta fase normalmente se realizan entrevistas, reuniones e intercambio de opiniones para definir los requisitos para el proceso de desarrollo y el resultado final del proyecto. Se analizan los requisitos recopilados y documentados. Después se decide qué tareas habrá que completar para llegar al resultado final, se establece el plan de proyecto con los costes y cesionarios para cada tarea. 
+Diseño y construcción
+Esta etapa puede contener procesos de implementación, desarrollo y codificación. Cabe mencionar, que la implementación aquí no significa que empezamos a utilizar el resultado, sino que empezamos a trabajar en el desarrollo del producto a base de requerimientos y diseño.   
+Fase de prueba
+En esta etapa, los especialistas responsables prueban el software (u otro producto que se desarrolla en el proyecto) y detectan errores. Aquí es fundamental asegurarse de que el producto cumpla con todos los requisitos del cliente.
+Instalación / implantación 
+Es una fase en la que el producto sale para el uso de acuerdo con todos los requisitos. Algunos procesos de prueba pueden tener lugar en esta etapa.
+Soporte y mantenimiento
+El producto final se entrega al cliente. Dependiendo del tipo de proyecto, se pone en marcha el mantenimiento y el soporte. Si todo está bien, el producto sigue funcionando según lo diseñado. Para algunos proyectos, por ejemplo un software, se necesita el mantenimiento continuo.
+
+Calidad del Software
+El modelo de calidad representa la piedra angular en torno a la cual se establece el sistema para la evaluación de la calidad del producto. En este modelo se determinan las características de calidad que se van a tener en cuenta a la hora de evaluar las propiedades de un producto software determinado.
+La calidad del producto software se puede interpretar como el grado en que dicho producto satisface los requisitos de sus usuarios aportando de esta manera un valor. Son precisamente estos requisitos (funcionalidad, rendimiento, seguridad, mantenibilidad, etc.) los que se encuentran representados en el modelo de calidad, el cual categoriza la calidad del producto en características y subcaracterísticas.
+El modelo de calidad del producto definido por la ISO/IEC 25010 se encuentra compuesto por las nueve características de calidad que se muestran en la siguiente figura:
+
+
+Adecuación Funcional			 		 		 			 			 		Representa la capacidad del producto software para proporcionar funciones que satisfacen las necesidades declaradas e implícitas de los usuarios cuando el producto se usa en las condiciones especificadas. Esta característica se subdivide a su vez en las siguientes subcaracterísticas:
+Completitud funcional. Grado en el que el conjunto de funcionalidades del producto cubre todas las tareas y los objetivos de usuario especificados.
+Corrección funcional. Capacidad del producto o sistema para proveer resultados exactos cuando es usado por los usuarios especificados.
+Pertinencia funcional. Capacidad del producto software para proporcionar un conjunto de funciones que facilitan la consecución de tareas y objetivos de usuario especificados.
+		 		 	 	 			Eficiencia de Desempeño		 			
+Esta característica representa el desempeño de un producto en la realización de sus funciones dentro de unos parámetros de tiempo y rendimiento especificados y con un uso eficiente de recursos (CPU, memoria, almacenamiento, energía...) utilizados bajo determinadas condiciones. Esta característica se subdivide a su vez en las siguientes subcaracterísticas:
+Comportamiento temporal. Grado en que un producto realiza sus funciones de forma que el tiempo de respuesta y el ratio de rendimiento cumple los requisitos especificados.
+Utilización de recursos. Grado en que la cantidad y tipos de recursos utilizados por el producto al llevar a cabo su función bajo condiciones determinadas no exceden lo especificado.
+Capacidad. Grado en que el producto cumple los requisitos relativos a límites máximos para un parámetro (ítems almacenados, usuarios concurrentes, ancho de banda de comunicaciones...)
+Compatibilidad			 	 			
+Capacidad de un producto de intercambiar información con otros productos y/o llevar a cabo sus funciones requeridas cuando comparten un mismo entorno y recursos. Esta característica se subdivide a su vez en las siguientes subcaracterísticas:
+Coexistencia. Capacidad del producto para coexistir con otro software independiente, en un entorno común, compartiendo recursos comunes sin detrimento.
+Interoperabilidad. Capacidad de dos o más sistemas o componentes para intercambiar información y utilizar la información intercambiada.
+Capacidad de Interacción			 			
+Capacidad del producto software para que el usuario interactúe mediante su interfaz intercambiando información para completar determinadas tareas. Esta característica se subdivide a su vez en las siguientes subcaracterísticas:
+Reconocibilidad de la adecuación. Capacidad del producto que permite al usuario entender si el software es adecuado para sus necesidades.
+Aprendizabilidad. Capacidad del producto que permite al usuario aprender su funcionamiento dentro de un tiempo especificado.
+Operabilidad. Capacidad del producto que permite al usuario operarlo y controlarlo con facilidad.
+Protección contra errores de usuario. Capacidad del sistema para prevenir errores en su operación.
+Involucración del usuario. Capacidad del producto de presentar sus funciones e información de forma atractiva y motivadora, fomentando la interacción continua.
+Inclusividad. Capacidad de un producto para ser utilizado por personas con distintos contextos (edad, habilidades, cultura, raza, lenguaje, género...).
+Asistencia al usuario. Capacidad del producto que permite que sea utilizado por usuarios con determinadas características y capacidades logrando objetivos específicos.
+Auto-descriptividad. Capacidad de un producto para presentar la información adecuada, haciendo su uso inmediatamente evidente para el usuario sin interacciones excesivas con el producto u otros recursos (documentación, help desks, otros usuarios...).
+Fiabilidad
+
+Capacidad de un sistema o componente para desempeñar las funciones especificadas, cuando se usa bajo unas condiciones y periodo de tiempo determinados sin interrupciones o fallos. Esta característica se subdivide a su vez en las siguientes subcaracterísticas:
+
+Ausencia de fallos. Capacidad del sistema de llevar a cabo sus funciones sin fallos bajo condiciones normales de operación.
+Disponibilidad. Capacidad del sistema o componente de estar operativo y accesible para su uso cuando se requiere.
+Tolerancia a fallos. Capacidad del sistema o componente para operar según lo previsto en presencia de fallos hardware o software.
+Capacidad de recuperación. Capacidad del producto software para recuperar los datos directamente afectados y reestablecer el estado deseado del sistema en caso de interrupción o fallo.
+
+Seguridad
+
+Capacidad de protección de la información y los datos de manera que las personas u otros productos tengan el grado de acceso a los datos adecuado a sus tipos y niveles de autorización, y para defenderse de los patrones de ataque de agentes malintencionados.. Esta característica se subdivide a su vez en las siguientes subcaracterísticas:
+
+Confidencialidad. Capacidad de asegurar que los datos solo son accesibles a aquellos con autorización para ello.
+Integridad. Capacidad de un producto para garantizar que el estado de su sistema y sus datos están protegidos frente a modificaciones o eliminaciones no autorizadas, ya sea por acciones malintencionadas o por errores informáticos.
+No repudio. Capacidad de demostrar las acciones o eventos que han tenido lugar, de manera que dichas acciones o eventos no puedan ser repudiados posteriormente.
+Responsabilidad. Capacidad de rastrear de forma inequívoca las acciones de una entidad.
+Autenticidad. Capacidad de un producto para demostrar que la identidad de un sujeto o recurso es la que se afirma.
+Resistencia. Capacidad de mantener la operación de un producto bajo condiciones de ataque de un actor malicioso.
+
+Mantenibilidad
+
+Esta característica representa la capacidad del producto software para ser modificado efectiva y eficientemente, debido a necesidades evolutivas, correctivas o perfectivas. Esta característica se subdivide a su vez en las siguientes subcaracterísticas:
+
+Modularidad. Capacidad de un producto para evitar que los cambios en un componente afecten a otros componentes.
+Reusabilidad. Capacidad de un activo que permite que sea utilizado en más de un sistema software o en la construcción de otros activos.
+Analizabilidad. Facilidad con la que se puede evaluar el impacto de un determinado cambio sobre el resto del software, diagnosticar las deficiencias o causas de fallos en el software, o identificar las partes a modificar.
+Capacidad para ser modificado. Capacidad del producto que permite que sea modificado de forma efectiva y eficiente sin introducir defectos o degradar su calidad.
+Capacidad para ser probado. Facilidad con la que se pueden establecer criterios de prueba para un sistema o componente y con la que se pueden llevar a cabo las pruebas para determinar si se cumplen dichos criterios.
+
+Flexibilidad
+
+Capacidad del producto para adaptarse a cambios en sus requisitos, contextos de uso o entorno del sistema. Esta característica se subdivide a su vez en las siguientes subcaracterísticas:
+
+Adaptabilidad. Capacidad del producto que le permite ser adaptado de forma efectiva y eficiente a diferentes entornos determinados de hardware, software, operacionales o de uso.
+Escalabilidad. Capacidad del producto para gestionar cargas de trabajo crecientes o decrecientes y para adaptar su capacidad a la variabilidad.
+Instalabilidad. Facilidad con la que el producto se puede instalar y/o desinstalar de forma exitosa en un determinado entorno.
+Reemplazabilidad. Capacidad del producto para ser utilizado en lugar de otro producto software determinado con el mismo propósito y en el mismo entorno.
+
+Protección
+
+Esta característica representa la capacidad del producto, en condiciones definidas, de evitar un estado en el que se ponga en peligro la vida humana, la salud, la propiedad o el medio ambiente. Esta característica se subdivide a su vez en las siguientes subcaracterísticas:
+
+Restricción operativa. Capacidad de un producto para limitar su funcionamiento a unos parámetros o estados seguros cuando se enfrenta a un peligro operativo.
+Identificación de riesgos. Capacidad de un producto para identificar situaciones u operaciones que pueden exponer la vida, la propiedad o el medio ambiente a un riesgo inaceptable.
+Protección ante fallos. Capacidad de un producto para ponerse automáticamente en un modo de funcionamiento seguro o para volver a una condición segura en caso de fallo.
+Advertencia de peligro. Capacidad de un producto para alertar de riesgos inaceptables, de modo que puedan reaccionar con tiempo suficiente para mantener la seguridad de las operaciones.
+Integración segura. Capacidad de un producto para mantener la seguridad durante y después de la integración con uno o varios componentes.
+
+Tecnologías de Referencia
+PHP (Hypertext Preprocessor)
+Es un lenguaje de scripting de código abierto, especialmente adecuado para el desarrollo web. Se ejecuta en el servidor y se puede embebiar en HTML.
+MySQL
+Es un sistema de gestión de bases de datos relacional (RDBMS) de código abierto. Utiliza el lenguaje SQL (Structured Query Language) para gestionar los datos, destacando por su confiabilidad, rapidez y facilidad de uso.
+
+XAMPP
+Es una distribución de software libre que consiste principalmente en el sistema de gestión de bases de datos MySQL, el servidor web Apache y los intérpretes para lenguajes de script PHP. Su función es crear un entorno de desarrollo local para probar proyectos web.
+Normativa Aplicable
+
+Legislación Laboral del Magisterio
+La Legislación Laboral del Magisterio se refiere al conjunto de leyes, reglamentos y estatutos que rigen las relaciones laborales del personal docente y administrativo en el sistema educativo público. Estas normativas cubren aspectos fundamentales como los derechos y deberes de los docentes, las condiciones de trabajo, la estructura de remuneraciones y la regulación de licencias y prestaciones. Entre los derechos reconocidos, se destacan el acceso a una remuneración justa, la estabilidad laboral y la capacitación continua. Además, regula la jornada laboral, el régimen de licencias, y las condiciones de contratación, promoviendo la igualdad de oportunidades en el sector educativo.
+Ley de Protección de Datos Personales
+La Ley de Protección de Datos Personales establece el marco legal para el tratamiento de la información personal de los individuos, garantizando la privacidad y el control de los mismos sobre sus datos. Esta ley regula las formas en que los datos personales pueden ser recopilados, almacenados y utilizados por instituciones públicas y privadas, y es aplicable al personal docente y administrativo dentro del sistema educativo. Asegura que los datos de los docentes, como su información personal y profesional, estén protegidos y solo se utilicen para fines legítimos, siempre bajo su consentimiento.
+
+Ministerio de educación
+El Ministerio de Educación en Bolivia es el organismo gubernamental de alto nivel, encargado de la gestión, fomento y fiscalización de la educación sistemática en Bolivia. Esta entidad del Estado está encargada de garantizar una educación para el trabajo, comunitaria y de calidad para todos los habitantes.
+Tiene como misión implementar, diseñar y poner en practica políticas equitativas, intraculturales, interculturales, plurilingües, científicas, técnica - tecnológica, de calidad, con participación social, incluye elaborar los programas, planes y proyectos educativos que habrán de aplicarse en las escuelas públicas y privadas de todos los niveles formativos (básico, normal, superior, técnica, industrial, comercial, agrícola, militar, profesional, deportiva, científica, de artes y oficios, incluyendo la educación que se imparta a los adultos). Su visión es formar personas que contribuyan para una sociedad justa, equilibrada y que tengan una relación armónica con la naturaleza para vivir bien.
+En Bolivia, los docentes del magisterio son remunerados con recursos del Tesoro General de la Nación (TGN), y la responsabilidad administrativa recae en el Ministerio de Educación, que coordina con el Ministerio de Economía y Finanzas Públicas para la ejecución del presupuesto.
+El sistema oficial utilizado para la gestión de planillas y boletas de pago del magisterio fiscal es el SISEP (Sistema de Seguimiento y Evaluación de la Planilla del Magisterio)
+El UGPSEP-SI es un sistema administrativo del Ministerio de Educación de Bolivia que se utiliza para la gestión de cargos, escalafón y planillas del personal docente y administrativo del magisterio fiscal. En la práctica, está vinculado al portal oficial SISEP.
+Según RESOLUCIÓN MINISTERIAL N° 0130/2024 La Paz, 22 de febrero de 2024, el siguiente gráfico es el organigrama del ministerio de educación.
+
+Se muestra que la encargada en realizar los pagos es la unidad financiera y quien actualiza y muestra las boletas de pago es el UGPSEP-SI; ambos dependen de la Dirección general de asunto administrativos como se muestra en el gráfico.
+
+El pago funciona de la siguiente manera:
+
+
+UGPSEP-SI (a través del SISEP): Es el sistema administrativo utilizado por el Ministerio de Educación para gestionar el personal docente. A través de este sistema, se realiza la liquidación salarial, que incluye la verificación de la categoría, antigüedad, el ítem y otros factores como los descuentos legales (por ejemplo, RC-IVA, seguro social). El sistema calcula el sueldo bruto, los descuentos aplicables y el sueldo líquido a pagar, generando la información necesaria para la emisión de las boletas de pago.
+
+Unidad Financiera: Una vez que la UGPSEP-SI genera la planilla de liquidación, la Unidad Financiera (dependiente de la Dirección General de Asuntos Administrativos) se encarga de autorizar y ejecutar el pago real. Esto se realiza mediante el sistema SIGEP (Sistema de Gestión de Pagos), que transfiere los fondos correspondientes a las cuentas bancarias de los docentes.		
+
+UGPSEP-SI: Después de la ejecución del pago, el UGPSEP-SI se encarga de la publicación y certificación de las boletas de pago. Los docentes pueden acceder a las boletas de pago a través del sistema SISEP-UGPSEP, ingresando con su usuario y contraseña para visualizar y descargar el documento que muestra los cálculos realizados y el pago recibido.
+
+
+
+
+
+
+
+
+
+Capítulo III: Metodología
+Selección del modelo de proceso
+Para el desarrollo del Sistema de Pagos de Salarios del Magisterio de Educación se adopta el modelo en cascada, justificado por las siguientes razones:
+
+Requisitos estables: los cálculos salariales están regidos por leyes y decretos que no cambian con frecuencia, lo que permite una especificación completa en la fase inicial.
+
+Necesidad de trazabilidad: cada cálculo debe ser auditado y justificado legalmente, lo que exige documentación formal y extensa en cada fase.
+
+Proceso por lotes: la nómina se ejecuta mensualmente de forma centralizada, sin interacción en tiempo real, lo que se alinea con un flujo secuencial.
+
+Entorno gubernamental: se requiere un enfoque disciplinado, con entregables claros y validación por partes interesadas.
+ 
+Fases del proyecto y entregables
+
+Fase
+Actividades principales
+Entregable
+1. Ingeniería de Requerimientos
+Análisis del sistema actual .
+Modelado de escenarios, flujo, comportamiento y clases.
+Especificación de requisitos (DFC).
+Especificación de Requisitos del Software (SRS)
+2. Diseño
+Arquitectura del sistema
+Aplicación de patrones de diseño
+Diseño de componentes e interfaz de usuario
+Modelo de Diseño (casos de uso, diagramas UML, arquitectura, patrones)
+3. Implementación
+Codificación de módulos
+Integración de componentes
+Sistema ejecutable
+4. Pruebas
+Pruebas de exactitud normativa
+Pruebas de rendimiento y usabilidad
+Informe de Pruebas
+5. Mantenimiento
+Plan de actualización ante cambios legales
+Plan de Mantenimiento
+
+
+Gestión del proyecto
+Cronograma: se utilizará un diagrama de Gantt para planificar las actividades por fases.
+
+Recursos humanos: el equipo estará compuesto por dos analistas, dos diseñadores, un desarrollador y un validador.
+Gestión de riesgos: se identifican riesgos como cambios normativos inesperados o disponibilidad incompleta de datos históricos, con planes de contingencia asociados.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Capítulo IV: Ingeniería de Requerimientos
+Comunicación con los Stakeholders
+Identificación de Stakeholders
+
+Stakeholder
+Descripción
+Necesidad
+Unidad de Gestión de Personal (UGPSEP-SI)
+Responsable del registro de datos del docente y del cálculo de la nómina.
+Necesita exactitud en el cálculo normativo y trazabilidad de cada corrida.
+Unidad Financiera (DGAA)
+Ejecuta la transferencia de fondos tras revisar, autorizar la planilla, y cargarlas en el SIGEP.
+Necesita planillas en formato compatible con SIGEP, sin errores, con sellos de autorización.
+Órgano de Control (Contraloría)
+Supervisa la legalidad y transparencia de los pagos.
+Necesita reportes automáticos, auditables y en formatos oficiales.
+Docente (Personal del Magisterio)
+Recibe el pago y consulta su boleta en el portal SISEP.
+Necesita transparencia, acceso histórico y desglose comprensible de su salario.
+
+
+Indagación de Requerimientos
+Técnicas Aplicadas
+
+Técnica
+Objetivo Específico
+Preguntas 
+Entrevistas Estructuradas
+Obtener requerimientos funcionales y no funcionales detallados de la UGPSEP-SI y la Unidad Financiera, centrándose en los puntos de dolor y las reglas de negocio no codificadas (Excel).
+¿Qué es lo más tedioso que realiza en su trabajo? 
+
+¿Qué trabajos los realiza manualmente? 
+
+¿Cuántas planillas debe cambiar manualmente para realizar el cálculo de bonos, RC-IVA, etc.? 
+
+¿Cuál es el formato exacto que el SIGEP requiere para el archivo de pago? 
+Encuestas / Cuestionarios
+Identificar puntos críticos de usabilidad y funcionalidades faltantes en el SISEP desde la perspectiva del docente.
+¿Con qué frecuencia tiene problemas para visualizar su boleta? 
+
+¿Qué información falta en su boleta de pago actual?
+Análisis de Documentos
+Comprender la estructura de los datos, flujos y formatos de salida obligatorios.
+Manuales, Reportes, Normativas y el formato de archivo de carga del SIGEP.
+Revisión Documental de Normativas
+Establecer la base de reglas para el motor de cálculo.
+Compilación de la Legislación Laboral del Magisterio (Escalafón, Bonos, Descuentos obligatorios, RC-IVA, etc.).
+
+
+Requerimientos obtenidos
+
+Código
+Palabras Clave
+Requisitos Del Usuario
+Origen
+RU01
+"Calcular nómina masiva sin errores y rápido." / "Cálculo en Excel, lento; dos semanas"
+"Necesito que el sistema ejecute el cálculo masivo de la nómina en un tiempo reducido y sin errores de cálculo."
+UGPSEP-SI
+RU02
+"Historial de pagos de cualquier empleado." / "Desglose comprensible."
+"Quiero consultar mi historial de pagos completo y acceder a un desglose comprensible de todos los haberes y deducciones."
+Docente
+RU03
+"Generar reportes para contraloría automáticamente." / "Registro que demuestre quién validó."
+"Debo generar reportes de nómina detallados y auditables, incluyendo trazabilidad de quién ejecutó la corrida y con qué normativa."
+UGPSEP-SI / Contraloría
+RU04
+"Sistema me avise si hay datos inconsistentes." / "Conciliación de datos."
+"Necesito que el sistema valide los datos de entrada (ítems, asistencias) antes del procesamiento para prevenir inconsistencias en la nómina."
+UGPSEP-SI
+RU05
+"Garantizar el formato SIGEP al 100%." / "Rechazo del archivo."
+"Necesito que el sistema genere el archivo de salida del pago en el formato técnico exacto y validado requerido por el SIGEP."
+U. Financiera
+RU06
+"El nuevo portal debe ser accesible desde el celular." / "Interfaz es muy lenta e intuitiva."
+"Quiero acceder a mis boletas y consultas de manera intuitiva desde cualquier dispositivo (interfaz responsive)."
+Docente
+RU07
+"Si un colega introduce un error en una fórmula..."
+"Necesito que las reglas de cálculo (escalafón, bonos) sean configurables y almacenadas centralmente para evitar la manipulación en archivos externos."
+UGPSEP-SI
+
+
+Despliegue de la Función de Calidad (DFC)
+Requerimientos Normales (RN)
+
+Código
+Requisito Normal
+Origen (RU)
+RN01
+Calcular salarios automáticamente según reglas normativas configurables (Escalafón, Categoría, Bonos).
+RU07
+RN02
+Generar comprobantes de pago individuales (boletas) y mantener su historial.
+RU02, RU06
+RN03
+Registrar, modificar y actualizar datos completos del personal (RDA, ítems).
+RU01 
+RN04
+Procesar la nómina completa en lote mensual de forma centralizada.
+RU01
+RN05
+Generar el archivo de salida compatible con las especificaciones del SIGEP para la ejecución del pago.
+RU05
+
+
+Requerimientos Esperados RE
+
+Código
+Requisito Normal
+Origen (RU)
+RE01
+Interfaz intuitiva y de fácil uso para administradores y docentes.
+RU06
+RE02
+Cálculos 100% confiables y exactos, con una tasa de error < 0.1%.
+RU01
+RE03
+Validación rigurosa de datos de entrada para detectar inconsistencias antes del procesamiento (ej. ítems, asistencias).
+RU04 
+RE04
+Trazabilidad completa (Auditoría), registrando quién, cómo y cuándo se ejecutó cada corrida de nómina.
+RU03
+RE05
+Respaldos automáticos y cifrado de la información sensible de personal.
+RNF
+
+
+Requerimientos Emocionantes RC
+
+Código
+Requisito Normal
+Origen (RU)
+RC01
+Portal de consulta responsive para empleados con acceso a historial completo y desglose detallado de deducciones.
+RU02, RU06
+RC02
+Integración automática (sin intervención manual) con el SIGEP para la carga del archivo de pago.
+RU05
+RC03
+Dashboard interactivo para administradores con métricas clave (costo salarial, errores, tendencias).
+RU03
+RC04
+Alertas automáticas por correo o SMS sobre el estado de la nómina.
+Docente/Admin
+RC05
+Módulo de proyecciones presupuestarias basado en el Escalafón y los ítems.
+Stakeholder 
+
+
+
+Especificación de Requisitos del Sistema
+Requisitos Funcionales 
+RF-01: Gestión de Personal y Estructura 
+
+Código
+Descripción
+Origen
+RF-01.01
+El sistema debe permitir el registro, modificación y eliminación de fichas de personal, incluyendo RDA, datos biográficos, ítems y ubicación laboral.
+RN03
+RF-01.02
+El sistema debe permitir la carga masiva y la validación automática de novedades antes de la ejecución de la nómina.
+RU04, RE03
+RF-01.03
+El sistema debe conservar un historial inmutable de todos los cambios realizados en los datos de personal.
+RE04
+
+
+
+RF-02: Motor de Cálculo y Reglas Normativas
+
+Código
+Descripción
+Origen
+RF-02.01
+El sistema debe incorporar un Módulo de Reglas de Negocio configurable que permita a los administradores definir y actualizar los parámetros de cálculo.
+RN01, RU07
+RF-02.02
+El sistema debe calcular automáticamente el Salario Bruto aplicando el escalafón, categoría y bonos vigentes.
+RN01
+RF-02.03
+El sistema debe aplicar automáticamente los Descuentos de Ley  sobre la base del cálculo bruto y las excepciones normativas bolivianas.
+RN01
+RF-02.04
+El sistema debe ejecutar el cálculo de la nómina masiva (lote) para todo el personal activo en el periodo seleccionado.
+RU01
+
+
+		RF-03: Procesamiento y Ejecución Financiera
+Código
+Descripción
+Origen
+RF-03.01
+El sistema debe generar un archivo de salida de la planilla de liquidación, validado y 100% compatible con la estructura y formato exigido por el SIGEP
+RN05, RU05
+RF-03.02
+El sistema debe permitir a la Unidad Financiera (DGAA) autorizar la planilla final electrónicamente antes de la generación del archivo SIGEP.
+RU03
+RF-03.03
+El sistema debe proporcionar un registro detallado y auditable de la ejecución del proceso de nómina 
+RU03, RE04
+
+
+		RF-04: Consulta, Visualización y Reportes
+
+Código
+Descripción
+Origen
+RF-04.01
+El sistema debe proporcionar un portal de consulta seguro para el docente que muestre el desglose completo, detallado e histórico de su liquidación mensual.
+RU02, RC01
+RF-04.02
+El sistema debe generar reportes financieros, de auditoría y estadísticos en formatos exportables.
+RU03, RC03
+RF-04.03
+El sistema debe enviar notificaciones automáticas a los administradores y docentes sobre la finalización del proceso de nómina y la disponibilidad del pago.
+RC04
+
+
+Requisitos No Funcionales Específicos
+RNF-01: Rendimiento y Escalabilidad
+
+Código
+Descripción
+Origen
+RNF-01.01
+El sistema debe procesar una nómina de 5,000 empleados en ≤2 horas.
+RNF-01.01
+RNF-01.02
+Las consultas de liquidación individuales deben responder en ≤3 segundos.
+RNF-01.02
+RNF-01.03
+La arquitectura debe ser modular y escalable para soportar un crecimiento del 10% anual de la planilla sin degradación del rendimiento.
+RC05 
+
+
+RNF-02: Seguridad y Auditabilidad
+
+Código
+Descripción
+Origen
+RNF-02.01
+El acceso al sistema debe ser gestionado por roles y permisos diferenciados 
+RNF-02.01
+RNF-02.02
+Todos los datos sensibles deben ser cifrados en la base de datos.
+RNF-02.02
+RNF-02.03
+El sistema debe implementar un log de auditoría inmutable que registre todas las operaciones de modificación de datos y ejecución de nómina.
+RU03, RE04 
+
+
+RNF-03: Confiabilidad y Disponibilidad
+
+Código
+Descripción
+Origen
+RNF-03.01
+La tasa de error de los cálculos de liquidación no debe exceder el 0.1% una vez que el sistema entre en producción.
+RNF-03.01
+RNF-03.02
+El sistema debe garantizar una disponibilidad del 99.5% en horario laboral.
+RNF-03.02
+RNF-03.03
+El sistema debe contar con un mecanismo de rollback para revertir una ejecución de nómina errónea sin pérdida de datos históricos.
+RE03
+
+
+RNF-04: Usabilidad y Mantenibilidad
+
+Código
+Descripción
+Origen
+RNF-04.01
+El sistema debe procesar una nómina de 5,000 empleados en ≤2 horas.
+RNF-04.01
+RNF-04.02
+Las consultas de liquidación individuales deben responder en ≤3 segundos.
+RNF
+RNF-04.03
+La arquitectura debe ser modular y escalable para soportar un crecimiento del 10% anual de la planilla sin degradación del rendimiento.
+RU06
+
+
+Validación de Requerimientos 
+Criterios de Validación
+Los requisitos se validarán mediante los siguientes criterios, esenciales en un proyecto de misión crítica:
+Testables y Medibles: Cada requisito en especial los RNF debe poder ser verificado con una prueba.
+
+No Ambigüedades: La especificación debe ser clara, sin lugar a dobles interpretaciones.
+
+Cobertura Completa: Los requisitos deben cubrir todas las necesidades identificadas en las entrevistas.
+
+Confirmación de Stakeholders: Se debe obtener la aprobación formal de la Unidad Financiera y la Unidad de Política Salarial sobre los requisitos críticos de cálculo y salida (SIGEP).
+Matriz de Trazabilidad
+
+Cód. RF
+Descripción RF
+RU Asociado
+Stakeholder Principal
+Prioridad DFC
+RF-01.01
+Registro y modificación de personal (RDA).
+RU01
+UGPSEP-SI
+Normal
+RF-01.02
+Carga masiva y validación de novedades.
+RU04
+UGPSEP-SI
+Esperado
+RF-02.01
+Módulo de Reglas de Negocio configurable.
+RU07
+UGPSEP-SI / U. Salarial
+Normal
+RF-02.02
+Aplicación automática de Descuentos de Ley (RC-IVA, AFP).
+RU01
+UGPSEP-SI
+Normal
+RF-02.04
+Ejecutar Cálculo de Nómina Masiva.
+RU01
+UGPSEP-SI
+Normal/Crítico
+RF-03.01
+Generación de archivo compatible con SIGEP.
+RU05
+U. Financiera
+Normal/critico
+RF-03.03
+Registro auditable de ejecución de nómina.
+RU03 
+Contraloría
+Esperado
+RF-04.01
+Portal de consulta seguro e histórico para el docente.
+RU02
+Docente
+Emocionante
+RF-04.02
+Notificaciones automáticas de procesos finalizados.
+RC04
+Docente / UGPSEP-SI
+Emocionante
+
+
+		Priorización de Desarrollo (Según DFC)
+El desarrollo del sistema se priorizará de la siguiente manera, asegurando que las funcionalidades críticas para el pago sean implementadas primero:
+Normales (RN): Se implementan primero. Son la base funcional del sistema.
+
+Esperados (RE): Se implementan en el segundo incremento. Aseguran que el sistema sea confiable y auditable.
+
+Emocionantes (RC): Se implementan al final. Son las características que modernizan la experiencia del usuario y aportan valor estratégico.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Capítulo V: Modelado de requerimientos
+Modelado basado en escenarios
+Caso de Uso: Procesar Nómina Masiva (CU-01)
+
+Atributo
+Especificación
+Actor Principal
+Administrador de Nóminas (UGPSEP-SI)
+Objetivo en Contexto
+Ejecutar el cálculo de liquidación para todo el personal, basándose en reglas configurables y generando la planilla final.
+Precondiciones
+1. Datos de personal y novedades cargados.
+2. Regla Normativa del periodo (CU-02) marcada como 'Vigente'.
+Disparador
+El Administrador inicia la corrida de nómina para el mes.
+Prioridad
+Normal/Crítico, esencial para el RF-02.04.
+
+
+Escenario Principal
+
+
+Paso
+Actor
+Sistema
+1
+Administrador: Ingresa al módulo de Nóminas y selecciona "Iniciar Corrida Masiva".
+
+
+2
+Administrador: Confirma el período y la versión de la Regla Normativa a aplicar.
+
+
+3
+
+
+Sistema: Recupera la lista de Docentes activos y la ReglaNormativa vigente (RF-02.01).
+4
+
+
+Sistema: Ejecuta la Validación Previa de Datos (ítems sin cargo, fechas inconsistentes - RU04).
+5
+
+
+Sistema: Inicia el bucle de cálculo (iterando sobre cada Docente).
+6
+
+
+Motor de Cálculo: Para cada docente, consulta la ReglaNormativa y genera los objetos ConceptoCalculo (Salario Base, Bonos, Deducciones).
+7
+
+
+Motor de Cálculo: Agrega todos los ConceptoCalculo para formar el objeto Liquidacion final para ese docente.
+8
+
+
+Sistema: Almacena la Liquidacion en la Capa de Datos, vinculándola a la Regla Normativa utilizada (Trazabilidad).
+9
+
+
+Sistema: Tras completar el bucle, marca la corrida de nómina como 'Lista para Revisión Financiera'.
+10
+
+
+Sistema: Genera el registro de auditoría final y notifica al Administrador.
+
+
+
+Excepciones y Extensiones
+
+Código
+Excepción/Extensión
+Flujo Alternativo
+E1
+Falla en Validación Previa (RU04)
+El Sistema detecta una inconsistencia (Paso 4). El Sistema detiene el proceso e impide el cálculo, obligando al Administrador a corregir los datos de origen (RF-01.02).
+E2
+Error de Lógica en la Regla
+El Motor de Cálculo encuentra un error matemático o lógico en la Regla Normativa (Paso 6). El Sistema aísla ese Docente, registra el evento de error en el log, y continúa el cálculo con el siguiente Docente.
+E3
+Bucle de Cálculo Finalizado
+El Administrador recibe la notificación (Paso 10). El Administrador puede acceder al reporte de errores/aislados para su corrección manual.
+
+
+Caso de Uso: Configurar Reglas Normativas (CU-02)
+
+Atributo
+Especificación
+Actor Principal
+Unidad de Política Salarial / Administrador Jefe
+Objetivo en Contexto
+Crear, modificar, auditar y activar versiones de las reglas de cálculo (fórmulas, bonos, descuentos) sin alterar el código fuente del sistema.
+Precondiciones
+1. El usuario tiene permisos de 'Administrador Jefe' o 'Política Salarial'. 
+2. El periodo de nómina a afectar no está iniciado.
+Disparador
+Se publica una nueva ley o decreto que modifica un concepto salarial (ej. el porcentaje del Bono de Antigüedad).
+Prioridad
+Normal, esencial para la Mantenibilidad (RNF-04.02).
+
+
+Escenario Principal
+
+
+Paso
+Actor
+Sistema
+1
+Usuario: Accede al módulo de Motor de Reglas Normativas.
+
+
+2
+
+
+Sistema: Muestra el listado de reglas, incluyendo la versión 'Vigente' y las 'Borrador'.
+3
+Usuario: Selecciona la regla a modificar (ej. 'Cálculo RC-IVA') y elige "Crear Nueva Versión".
+
+
+4
+
+
+Sistema: Crea una copia de la regla actual y la marca como 'Borrador'.
+5
+Usuario: Modifica el parámetro o la fórmula en el editor de reglas.
+
+
+6
+Usuario: Selecciona "Guardar y Validar Sintaxis".
+
+
+7
+
+
+Sistema: Valida la sintaxis y comprueba la coherencia con las entradas y salidas de datos. Almacena la nueva versión como 'Borrador'.
+8
+Usuario: Selecciona "Activar Regla" y define la Fecha de Vigencia.
+
+
+9
+
+
+Sistema: Registra la activación de la nueva regla, la marca como 'Vigente' y registra el evento en el Log de Auditoría (RNF-02.03).
+
+
+
+Excepciones y Extensiones
+
+Código
+Excepción/Extensión
+Flujo Alternativo
+E1
+Fallo de Sintaxis (RF-02.01)
+El Sistema detecta un error de sintaxis en la fórmula (paso 7). El Sistema impide guardar y muestra el error, obligando al Usuario a corregir.
+E2
+Consulta de Historial
+El Usuario consulta el historial de una regla. El Sistema muestra todas las versiones anteriores, quién las modificó y las fechas de vigencia.
+E3
+Intento de Modificación de Regla Vigente
+El Usuario intenta modificar una regla que ya está 'Vigente'. El Sistema rechaza la acción, forzando al usuario a crear una nueva versión de la regla (paso 3).
+
+
+Caso de Uso: Autorizar y Generar Archivo SIGEP (CU-03)
+
+Atributo
+Especificación
+Actor Principal
+Unidad Financiera (DGAA)
+Objetivo en Contexto
+Generar el archivo de texto/CSV final y validado para su carga en el SIGEP, permitiendo la ejecución presupuestaria del pago a los docentes.
+Precondiciones
+1. La nómina ha sido procesada y se encuentra en estado 'Lista para Revisión Financiera'. 
+2. El Administrador de Nóminas ha validado los montos.
+Disparador
+El Administrador de Nóminas notifica a la Unidad Financiera que la planilla está lista.
+Prioridad
+Normal (Crítico), requerido por RF-03.01.
+Frecuencia de Uso
+Mensual.
+
+
+Escenario Principal
+
+
+Paso
+Actor
+Sistema
+1
+Administrador: Ingresa al módulo de Nóminas y selecciona "Iniciar Procesamiento".
+
+
+2
+
+
+Sistema: Muestra el período de nómina a procesar y las reglas normativas vigentes.
+3
+Administrador: Confirma el período y la normativa.
+
+
+4
+
+
+Sistema: Ejecuta una Validación Previa de inconsistencias (RU04).
+5
+
+
+Sistema: Inicia el Cálculo Masivo (RF-02), aplicando las reglas a todos los ítems activos.
+6
+
+
+Sistema: Genera las liquidaciones individuales y actualiza el estado de la planilla a 'Lista para Revisión Financiera'.
+7
+
+
+Sistema: Genera el archivo de salida (CSV) compatible con el formato SIGEP (RF-03.01).
+8
+
+
+Sistema: Notifica a la Unidad Financiera y al Administrador la finalización exitosa del proceso.
+
+
+
+Excepciones y Extensiones
+
+Código
+Excepción/Extensión
+Flujo Alternativo
+E1
+Inconsistencia de Formato SIGEP (RU05)
+El sistema detecta que el formato del archivo no cumple con la especificación del SIGEP. El sistema impide la descarga, notifica el error y requiere una corrección en la lógica de salida (si es un bug).
+E2
+Rechazo Financiero
+La U. Financiera rechaza la nómina por error presupuestario. El sistema vuelve la nómina a estado 'Rechazada', notifica al Administrador de Nóminas, y requiere una nueva corrida (Reversión).
+E3
+Trazabilidad del Archivo
+La U. Financiera requiere generar el archivo por segunda vez. El sistema permite la generación, pero registra cada descarga con fecha y usuario en el log de auditoría (RNF-02.03).
+
+
+Caso de Uso: Consultar Boleta de Pago Detallada (CU-04)
+
+Atributo
+Especificación
+Actor Principal
+Docente
+Objetivo en Contexto
+Acceder de forma segura, rápida y adaptable a móvil (responsive) al desglose completo e histórico de su liquidación salarial.
+Precondiciones
+1. El Docente está registrado en el sistema. 2. La nómina del período consultado ha sido procesada y aprobada por la Unidad Financiera.
+Disparador
+El Docente ingresa al portal o recibe una notificación de que su pago está disponible.
+Prioridad
+Emocionante (RC01); Alto Valor Social.
+
+
+Escenario Principal
+
+
+Paso
+Actor
+Sistema
+1
+Docente: Accede al portal SISEP-NG desde su dispositivo móvil o PC.
+
+
+2
+Docente: Ingresa sus credenciales (C.I. y Contraseña).
+
+
+3
+
+
+Sistema: Autentica al usuario (RNF-02.01) y accede a la Capa de Datos.
+4
+
+
+Sistema: Muestra un Dashboard (RC03) con el historial de pagos y el último pago realizado
+5
+Docente: Selecciona el período de pago (ej. "Mayo 2025") o hace clic en el pago más reciente.
+
+
+6
+
+
+Sistema: Recupera la liquidación y la presenta en formato detallado y comprensible.
+7
+Docente: Visualiza el desglose de Haberes, Deducciones, Aportes y Salario Neto.
+
+
+8
+Docente: Opcionalmente, selecciona "Descargar Comprobante Oficial" (PDF).
+
+
+
+
+
+Excepciones y Extensiones
+
+Código
+Excepción/Extensión
+Flujo Alternativo
+E1
+Problema de Rendimiento (RNF-01.02)
+La consulta del historial tarda más de 3 segundos. El Sistema muestra un mensaje de espera y registra un evento de rendimiento.
+E2
+Pago No Aprobado
+El Docente intenta consultar un periodo cuya nómina está en estado 'Pendiente' o 'Rechazada'. El Sistema muestra el estado actual ('En Revisión por U. Financiera').
+E3
+Consulta de Aportes Históricos
+El Docente selecciona un módulo para ver un resumen de aportes a largo plazo consolidado por el sistema.
+
+
+Diagrama de Casos de Uso 
+
+
+			
+el gráfico general que muestra actores y funciones
+Modelo de la interfaz de usuario 
+ESTO SE HACE CON MOCKUPS
+Propósito: Modelar la apariencia del Portal Docente (RF-04.01) y la Consola Administrativa para validar la usabilidad.
+Contenido: Unos mockups que muestren, por ejemplo:
+La vista del Dashboard del Docente (móvil y web).
+La pantalla de Configuración de Reglas Normativas (CU-02), mostrando dónde el usuario introduce las fórmulas
+
+Modelo de Flujo
+Diagrama de Flujo de Datos (DFD) - Nivel 0
+
+El Diagrama de Flujo de Datos (DFD) modela el recorrido de la información desde su origen hasta su destino final, mostrando dónde se almacena y qué procesos la transforman.
+DFD Nivel 0: Contexto del Sistema
+
+El DFD Nivel 0 muestra el sistema como una única burbuja y define su interacción con las Entidades Externas (los actores o sistemas externos).
+
+Propósito: Mostrar las fronteras de su sistema (SISEP-NG) y sus principales interfaces con el entorno.
+Elementos del DFD Nivel 0
+
+
+Un ejemplo de como es DFD NIVEL 0 
+
+
+
+
+
+
+Diagrama de Flujo de Datos (DFD) - Nivel 1
+
+DEBE HABER 5 DFD El DFD Nivel 1 descompone el proceso principal (la burbuja central del Nivel 0) en los cinco procesos funcionales que corresponden a sus Casos de Uso críticos.
+
+Propósito: Mostrar la secuencia lógica y el papel de la Base de Datos (Almacén de Datos) en la transformación de la información.
+
+Procesos Clave
+
+Proceso 1.0: Gestión y Validación de Datos: Recibe los Datos de Personal y Novedades (UGPSEP-SI) y los almacena en la Base de Datos (D1).
+
+
+Proceso 2.0: Configuración de Reglas Normativas: Permite a la Unidad Salarial actualizar las Reglas Salariales (D2).
+
+
+Proceso 3.0: Motor de Cálculo de Nómina: Toma los datos de D1 y D2, y genera la Liquidación (D3) (su proceso más complejo, CU-01). 
+
+
+Proceso 4.0: Generación de Archivo SIGEP: Recibe la Autorización (DGAA) y los datos de D3, transformándolos en el Archivo de Pago SIGEP (RF-03.01).
+
+Proceso 5.0: Consulta y Reportes: Proporciona la Boleta Detallada (RF-04.01) al Docente.
+
+
+Almacenes de Datos (D)
+
+    D1: Datos Maestros de Personal.
+
+    D2: Reglas Normativas (versiones y vigencia).
+
+    D3: Liquidaciones Procesadas (Resultados del cálculo).
+
+
+
+
+
+
+
+
+
+
+Modelo de Comportamiento
+Diagrama de Estados: Proceso de Nómina
+
+
+Transiciones y Eventos Clave
+De Pendiente de Proceso a Procesada: Ocurre con el evento "Cálculo Masivo Exitoso" (Activado por CU-01).
+De Procesada a En Revisión: Ocurre con el evento "Enviar a Revisión Financiera" (Activado por el Administrador).
+De En Revisión a Aprobada: Ocurre con el evento "Autorización Financiera" (Activado por la U. Financiera, CU-03).
+De En Revisión a Rechazada: Ocurre con el evento "Generar Informe de Error" (Activado por la U. Financiera o Administrador).
+De Aprobada a Finalizada/Pagada: Ocurre con el evento "Carga SIGEP Exitosa" (Activado por la Unidad Financiera tras la descarga del archivo).
+Diagrama de Secuencia: Proceso de Nómina
+
+
+Diagrama de Estados: Empleado en Sistema de Nómina
+
+
+			Transiciones y Eventos Clave:
+De Inicio a Activo: Evento "Activación de Ítem".
+De Activo a Baja Temporal: Evento "Inicio de Licencia" (Modelo RF-01.02).
+De Baja Temporal a Activo: Evento "Fin de Licencia".
+De Activo o Baja Temporal a Inactivo: Evento "Desvinculación" (El ítem ya no se utiliza en el cálculo).
+
+Diagrama de Estados: Regla normativa
+El siguiente diagrama de estados modela el ciclo de vida completo de una Regla Normativa Salarial, desde su creación inicial hasta su retiro como versión histórica. Este flujo garantiza control, trazabilidad y correcta aplicación de las normas dentro del Motor de Cálculo salarial.
+Una regla normativa inicia en el estado Inicio, generado por la Unidad Salarial. Automáticamente pasa a Borrador, donde puede ser editada y ajustada (CU-02). Mientras se mantiene en este estado, la regla aún no puede ser utilizada para cálculos oficiales.
+Cuando el usuario ejecuta el proceso de validación sintáctica, la regla transita al estado Validada, indicando que su estructura y parámetros son correctos y está lista para activarse. Posteriormente, mediante el evento de activación para el período correspondiente, la regla pasa al estado Vigente, convirtiéndose en la versión activa utilizada por el Motor de Cálculo en las liquidaciones del periodo actual.
+Finalmente, cuando se registra una nueva versión que reemplaza a la anterior, la regla pasa al estado Histórica, donde permanece exclusivamente para fines de auditoría y verificación de cálculos pasados, asegurando trazabilidad normativa.
+
+
+
+
+Transiciones y Eventos Clave:
+De Borrador a Validada: Evento "Validar Sintaxis".
+De Validada a Vigente: Evento "Activar para Período".
+De Vigente a Histórica: Evento "Reemplazar por Nueva Versión".
+
+Modelado basado en clases
+Identificacion y definicion de clases 
+
+Clase Identificada
+Clasificación
+Justificación 
+Docente
+Entidad Externa
+Debe retener información para el cálculo.
+ReglaNormativa
+Entidad
+Retiene la fórmula y es esencial para la Mantenibilidad.
+Liquidacion
+Entidad
+Almacena el resultado final. Essential para la Trazabilidad.
+ConceptoCalculo
+Entidad
+Una línea del desglose. Retiene la asociación a la regla que la generó.
+MotorDeCalculo
+Controladora
+Maneja la ejecución de la unidad de trabajo.
+InterfazSIGEP
+Entidad Externa 
+Clase responsable de interactuar con el SIGEP.
+
+
+Especificación de Atributos y Operaciones
+Me confundi en lugar de la tabla son las clases xd 
+
+Clase
+Atributos Clave
+Operaciones Clave
+Docente
+- rda: String, 
+- categoria: String, 
+- estado: EstadoDocente
++ obtenerItemActivo() (Pregunta sobre el estado), + actualizarEstado() (Manipula datos).
+ReglaNormativa
+- idVersion: int, 
+- formula: String,
+- fechaVigencia: Date
++ evaluar(datos: Docente): double (Realiza un cálculo), 
++ validarSintaxis(): boolean (Pregunta sobre el estado).
+Liquidacion
+- idLiquidacion: UUID, 
+- periodo: Date, 
+- totalNeto: double, 
+- estado: EstadoLiquidacion
++ calcularAgregados() (Manipula/agrega datos), 
++cambiarEstado(evento) (Vigila un evento de control)
+InterfazSIGEP
+- formato: String, 
+- rutaServidor: String
++generarArchivo(liquidacion) (Manipula datos/genera salida), 
++ validarFormato() (Vigila/Pregunta).
+
+Nota: son 4 Tablas por el momento pero más adelante se irán añadientos
+
+Asociaciones y Dependencias
+Aqui viene el diagrama de clases la unificación
+El Diagrama de Clases muestra las relaciones estructurales entre los objetos.
+
+Agregación (Es-parte-de): La clase Liquidacion es un agregado de múltiples ConceptoCalculo.
+
+Asociación (Tiene-conocimiento-de): Docente se asocia con muchas Liquidacion (Multiplicidad 1 a *).
+
+Dependencia Crítica (Trazabilidad): ConceptoCalculo depende de ReglaNormativa (1 a 1), asegurando que el desglose siempre apunte a la regla que lo generó.
+
+Validación de Responsabilidades: Modelado CRC
+
+
+
+
+
+Modelado de Colaboración: Diagrama de Secuencia
+El diagrama modela la colaboración entre los actores y objetos involucrados en el proceso de cálculo masivo de nómina. El proceso inicia cuando el Administrador solicita la ejecución desde la InterfazNómina, la cual delega la coordinación general al MotorDeCalculo.
+El Motor entra en un bucle iterativo por cada docente, solicitando la regla vigente a ReglaNormativa, evaluando los datos del docente y enviando los resultados parciales a la entidad Liquidacion.
+Una vez terminadas todas las iteraciones, el Motor notifica la finalización del proceso a la Interfaz, marcando el cierre del CU-01.
+
+Capítulo VI: Diseño de arquitectura
+Diseño de la arquitectura
+Estilo Arquitectónico: Arquitectura de tres capas
+
+Capa
+Propósito Principal
+Rol 
+Capa 1: Presentación (UI/Frontend)
+Gestionar la interacción con el usuario y presentar la información.
+Portal Docente y Consola Administrativa. Se encarga de la captura de datos y la visualización de reportes (boletas de pago).
+Capa 2: Lógica de Negocio (Backend/API)
+Contiene las reglas, la lógica del sistema y el procesamiento de datos.
+Motor de Cálculo y Gestión de Reglas. Esta capa es crítica, ya que garantiza que el cálculo (RF-02.04) sea preciso y auditable.
+Capa 3: Datos (BD/Storage)
+Almacenar, gestionar y recuperar los datos persistentes del sistema.
+Base de Datos Relacional (PostgreSQL/SQL Server). Almacena Docente, ReglaNormativa y todas las Liquidaciones.
+
+
+Diagrama de Contexto Arquitectónico
+Este diagrama muestra al sistema SISEP-NG como una caja central y define las interfaces con los sistemas externos (los bloques).
+
+4. Relaciones Clave en el Diagrama
+
+    Sistema Superior: Sistema de Recursos Humanos (RRHH).
+
+        Relación: Proporciona los datos maestros del Docente (altas, bajas, categorías), esenciales para el inicio del cálculo.
+
+    Sistema Subordinado: Sistema SIGEP.
+
+        Relación: Salida de Datos. El SISEP-NG genera el archivo de pago (InterfazSIGEP) que este sistema consume para procesar las transferencias.
+
+    Sistema entre Iguales: Sistema de Contabilidad / Tesorería.
+
+        Relación: Intercambio. El SISEP-NG podría consultar la disponibilidad presupuestaria antes de autorizar la liquidación final.
+
+    Actores Sujetos: Administrador de Nómina, Docente.
+
+        Relación: Interacción Directa a través de la Capa de Presentación (Web/UI)
+
+Diagrama Arquitectónico
+
+
+Justificación de la Arquitectura
+La arquitectura de tres capas fue seleccionada por su capacidad para satisfacer los requisitos no funcionales críticos del sistema:
+Mantenibilidad (RNF-04.02): La estricta separación de capas permite modificar la lógica de negocio (por ejemplo, actualizar el Motor de Cálculo) sin tener que tocar o redeployar la interfaz de usuario o la base de datos. Esto es vital para las constantes actualizaciones de las reglas salariales.
+Escalabilidad (RNF-04.01): Si el número de docentes (usuarios) crece, se puede escalar la Capa de Lógica de Negocio (servidores de aplicación) de forma independiente a la Base de Datos.
+Seguridad (RNF-04.03): La Capa de Lógica de Negocio actúa como un firewall entre el usuario final y la Base de Datos, previniendo el acceso directo de la interfaz a los datos sensibles.
+
+Diseño  del Almacén de datos
+Diseño Físico de la Base de Datos
+Definimos las tablas esenciales requeridas para soportar la lógica de negocio, especialmente el cálculo y la trazabilidad.
+
+
+Tabla
+Basada en Clase
+Llave Primaria (PK)
+Llaves Foráneas (FK)
+Propósito Clave
+DOCENTE
+Docente
+rda_id (PK)
+
+
+Almacena los datos maestros del personal del magisterio.
+REGLA_NORMATIVA
+ReglaNormativa
+id_version (PK)
+id_usuario_configura (FK a USUARIO)
+Almacena la fórmula (formula: TEXT), el nombre del concepto y la vigencia. Garantiza la Configurabilidad (RF-02.01).
+LIQUIDACION
+Liquidacion
+id_liquidacion (PK)
+rda_id (FK a DOCENTE)
+Encabezado de la planilla mensual. Almacena totales y el estado de la nómina (Aprobada/Procesada).
+CONCEPTO_CALCULO
+ConceptoCalculo
+id_concepto_calculo (PK)
+id_liquidacion (FK a LIQUIDACION), id_version_regla (FK a REGLA_NORMATIVA)
+El desglose de la nómina. Esta FK a REGLA_NORMATIVA garantiza la Trazabilidad total (RF-03.03).
+USUARIO
+(Clase de Control)
+id_usuario (PK)
+rda_id (FK a DOCENTE, si es un docente)
+Controla el acceso, roles (Administrador, U. Financiera) y permisos.
+
+AQUI LAS TABLAS DE LA BASE DE DATOS
+Modelo Entidad-Relación (MER)
+ 
+
+Diseño de la Interfaz
+Modelo de navegción
+A. Flujo del Administrador de Nómina / U. Financiera (Consola Administrativa)
+
+Este flujo se centra en la secuencia lógica del proceso de nómina:
+
+    Menú Principal → Módulo de Personal: Gestión de Docentes (Activo/Inactivo).
+
+    Menú Principal → Módulo de Configuración: Gestión y validación de ReglaNormativa (CU-02).
+
+    Menú Principal → Módulo de Procesamiento:
+
+        Iniciar Corrida Masiva (CU-01).
+
+        Submenú → Revisión de Liquidaciones Procesadas.
+
+    Menú Principal → Módulo de Pago:
+
+        Revisión y Autorización (por U. Financiera) (CU-03).
+
+        Generación de InterfazSIGEP (CU-04).
+
+    Menú Principal → Reportes: Consultas históricas y Log de Auditoría.
+
+B. Flujo del Docente (Portal de Consulta)
+
+Este flujo es simple y se centra en el consumo de información:
+
+    Dashboard → Resumen de estado de pago.
+
+    Dashboard → Consulta Histórica de Pagos.
+
+    Consulta Histórica → Visualización de Boleta de Pago Detallada (RF-04.01).
+Prototipado y mockups clave
+Se deben priorizar los diseños de las pantallas que cumplen los requisitos funcionales críticos (RF):
+1. Mockup: Configuración de Reglas Normativas (CU-02)
+
+    Propósito: Permitir a la Unidad Salarial ingresar y validar la fórmula de cálculo.
+
+    Elementos Clave:
+
+        Campo de Texto Multi-línea para ingresar la fórmula (formula: String).
+
+        Botón "Validar Sintaxis": Ejecuta el método validarSintaxis() de la clase ReglaNormativa.
+
+        Selector de Vigencia: Campos fechaVigencia y fechaFin.
+
+        Historial de Versiones: Tabla que muestra la id_version de reglas anteriores.
+
+2. Mockup: Boleta de Pago Detallada (RF-04.01)
+
+    Propósito: Mostrar el desglose completo del pago al Docente.
+
+    Elementos Clave:
+
+        Encabezado: Datos del Docente y el Periodo.
+
+        Tabla de Conceptos (ConceptoCalculo): Muestra el nombre del concepto, el monto ganado y el monto deducido.
+
+        Pie de Página: Resumen de TotalBruto y TotalNeto (atributos de Liquidacion).
+
+        Etiqueta de Trazabilidad: Un campo o nota que indique la versión de la regla utilizada en el cálculo.
+
+
+Diseño de la implementación y configuración
+Plataforma Tecnológica
+
+Capa
+Elemento
+Tecnología 
+Justificación 
+Capa de Datos
+Base de Datos Relacional
+MySQL
+Cumple con el requisito de utilizar un motor relacional, necesario para la integridad de datos transaccionales
+Capa de Lógica
+Lenguaje de Backend
+PHP
+Plataforma robusta y probada. Se utilizará para programar el Motor de Cálculo (Clase MotorDeCalculo) y la lógica de la InterfazSIGEP.
+Capa de Presentación
+Frontend / Web
+Vue.js
+Framework moderno ideal para construir interfaces dinámicas, separadas del backend. Es clave para la Usabilidad (RNF) del Portal Docente y la Consola Administrativa.
+Servidor
+Entorno de desarrollo
+XAMPP
+Entorno local y completo que facilita el desarrollo, la configuración y el despliegue del stack LAMP (Linux/Windows, Apache, MySQL/MariaDB, PHP).
+
+
+
+Plan y casos de pruebas
+El objetivo de este plan es garantizar la Exactitud (RF-02.04) y la Integridad de los datos, validando que el Motor de Cálculo funcione correctamente y que la InterfazSIGEP cumpla con los estándares externos.
+Estrategia de Pruebas
+Se hará uso de una combinación de pruebas:
+
+Pruebas Unitarias: Se enfocarán en probar el código fuente de los métodos críticos, como el método + evaluar() de la clase ReglaNormativa.
+
+Pruebas de Integración: Se enfocarán en la comunicación entre las capas.
+
+Pruebas del Sistema (Pruebas de Caja Negra): Simulan el flujo completo del usuario (Casos de Uso) sin ver el código interno.
+
+Casos de Pruebas Críticos
+El enfoque está en los requisitos que, si fallan, detendrían la operación del sistema o causarían pérdidas financieras.
+
+ID
+Requisito
+Tipo de prueba
+Condiciones de Entrada
+Resultado Esperado
+PC-01
+Exactitud del Cálculo 
+Funcional / Unidad
+Docente con Ítem activo, Fórmula: Sueldo Base + 10% Antigüedad.
+El monto calculado debe ser exactamente la suma del Sueldo Base más el 10%.
+PC-02
+Trazabilidad
+Integración
+Liquidación Procesada con id_liquidacion = 100.
+Al consultar, el ConceptoCalculo debe mostrar la id_version correcta de la ReglaNormativa.
+PC-03
+Generación SIGEP
+Integración / Sistema
+Ejecutar CU-04.
+El archivo .txt generado debe tener el formato exacto (separadores, longitudes) que requiere el sistema SIGEP.
+PC-04
+Transiciones de Estado
+Funcional / Sistema
+Intentar cambiar el estado de Liquidacion de Aprobada a Rechazada.
+El sistema debe rechazar el cambio de estado si el usuario no tiene el rol de U. Financiera.
+PC-05
+Validación de Reglas
+Unidad
+Ingresar en la configuración la fórmula: SueldoBase + (.
+El método + validarSintaxis() debe devolver FALSE y mostrar un error de sintaxis.
+
+
+Prueba de Regresión
+Debido a que el Motor de Cálculo (Capa 2) cambia frecuentemente por actualizaciones normativas, se debe establecer una Prueba de Regresión.
+
+Propósito: Asegurar que los cambios realizados a una Regla Normativa no rompan la funcionalidad de otras partes del cálculo que ya funcionaban correctamente.
+
+Mecanismo: Cada vez que una nueva versión de una regla entra en vigor, se debe ejecutar automáticamente un conjunto de pruebas históricas para confirmar que las nóminas de periodos anteriores siguen produciendo los mismos resultados.
+
+
+
+
+
+
+
+
+
+
+
+Capítulo VII: Diseño a nivel de componentes 
+Definición de componentes 
+
+ID
+Componente
+Clases Clave
+Responsabilidad
+C7.1
+CoreCálculo
+MotorDeCalculo, ReglaNormativa, ConceptoCalculo
+Ejecutar la lógica de negocio, la función principal del sistema.
+C7.2
+GestorDatos
+Docente, Liquidacion
+Manejar la persistencia y el mapeo Objeto-Relacional.
+C7.3
+Integración
+InterfazSIGEP
+Gestionar la salida de datos a sistemas externos (SIGEP).
+
+
+Especificación detallada del componente CoreCálculo
+Identificación del componente
+
+Especificación
+Detalle
+Nombre 
+CoreCálculo
+Responsabilidad
+Coordinar el flujo de cálculo masivo, aplicar las fórmulas de la ReglaNormativa y garantizar la Exactitud del Cálculo 
+Tipo
+Componente de lógica de negocio.
+Origen
+Caso de Uso "Procesar Nómina Masiva" (CU-01) y la clase MotorDeCalculo.
+
+
+Especificación de la interfaz 
+
+Elemento
+Especificación
+Firma del Método Principal
+public function iniciarCorrida(string $periodo): ResultadoCorrida;
+Entrada
+$periodo: Mes y año a liquidar.
+Salida
+ResultadoCorrida: Objeto con el total de liquidaciones creadas y los errores.
+Excepciones
+ReglaNoVigenteException: Si no existe una regla activa para el período. ErrorCalculoException: Si la ejecución de la fórmula falla
+Precondiciones
+El usuario tiene el rol de Administrador. Existe una ReglaNormativa vigente.
+Postcondiciones
+Las nuevas Liquidacion son creadas, completadas y persistidas en la BD.
+
+
+Diseño procedimental detallado
+Diagrama de actividades UML
+
+Tabla de Decisión
+
+Condición
+Cálculo exitoso
+Docente tiene Novedades
+Estado Inicial de Liquidación
+Acción
+C1
+Si
+No
+Procesada
+Guardar Liquidación.
+C2
+Si
+Si
+Procesada
+Aplicar Novedades y Guardar Liquidación
+C3
+Si
+Si/No
+En Error
+Registrar Error, No Guardar Liquidación.
+
+
+Pseudocódigo
+
+Fuentes persistentes de datos
+
+Tabla Relacionada
+Propósito del componente
+Relación
+DOCENTE
+Lectura de datos maestros (salario, escalafón) a través de GestorDatos.cálculo.
+Lee Múltiples..
+REGLA_NORMATIVA
+Lectura de la fórmula de cálculo.
+Lee 1.
+LIQUIDACION / CONCEPTO_CALCULO
+Escribe los resultados del cálculo (a través de GestorDatos).
+Escribe Múltiples.
+
+
+Modelo de comportamiento
+
+Diagrama de estados
+Diagrama de Despliegue
+
+Reutilización y diseño basado en componentes
+
+Potencial de Reutilización
+El componente CoreCálculo está desacoplado de la Interfaz de Usuario; solo recibe un periodo y devuelve un resultado. Esto lo hace reutilizable para otros backends o procesos batch.
+
+Calificación del Componente
+Probable: El código es verificable mediante pruebas unitarias que inyectan datos de prueba para asegurar la exactitud de la fórmula.
+
+Cohesión Alta: Todas sus operaciones (coordinar, calcular, persistir) están altamente relacionadas con la tarea de liquidación.
+
+Adaptación Futura
+Si la lógica de cómo se obtiene la lista de docentes cambia, solo se modifica el componente GestorDatos; el CoreCálculo permanece estable, mejorando la Mantenibilidad.
+
+Especificación Detallada del Componente GestorDatos 
+Identificación del componente
+
+Especificación
+Detalle
+Nombre 
+GestorDatos 
+Responsabilidad
+Mapear los objetos de negocio a las tablas de la BD y gestionar las operaciones CRUD.
+Tipo
+Componente de infraestructura y persistencia.
+Origen
+Derivado de las entidades principales del sistema y del Modelado de Datos.
+
+
+Especificación de la interfaz 
+
+Interfaz
+Operación Pública
+Propósito
+IRepositorioDocente
+obtenerActivoPorRDA(string $rda): Docente
+Usado por CoreCálculo para obtener datos del personal para el cálculo.
+IRepositorioLiquidacion
+guardar(Liquidacion $liq): bool
+Usado por CoreCálculo para persistir el resultado final de la nómina.
+IRepositorioRegla
+obtenerVigente(string $nombre): ReglaNormativa
+Usado por CoreCálculo para obtener la fórmula actual.
+
+
+Diseño procedimental detallado
+Aquí modelamos el flujo interno del método guardarLiquidacion()
+Diagrama de actividades UML
+Tabla de Decisión
+
+Condición
+Docente Existe en DB
+Periodo ya liquidado
+Acción
+C1
+Si
+No
+Proceder con la inserción.
+C2
+No
+Si/No
+Lanzar DocenteNoExisteException.
+C3
+Si
+Si
+Lanzar LiquidacionYaExisteException (para evitar duplicidad).
+
+
+Pseudocódigo
+
+Fuentes persistentes de datos
+
+Tabla Relacionada
+Propósito del componente
+Relación
+DOCENTE
+Lectura de datos maestros (ID, estado, categoría) para el cálculo.
+Lee 1 (Uno a uno).
+LIQUIDACION
+Inserción del registro principal (Encabezado de la nómina).
+Inserta 1 (Uno a uno).
+CONCEPTO_CALCULO
+Inserción de todas las líneas de desglose
+Inserta Múltiples (Uno a muchos con Liquidación).
+REGLA_NORMATIVA
+Lectura de la id_version utilizada para garantizar la trazabilidad.
+Lee 1 (Uno a uno).
+
+
+modelo de comportamiento
+Diagrama de estados
+Diagrama de Despliegue
+Reutilización y diseño basado en componentes
+Potencial de Reutilización
+Este componente es altamente reutilizable, ya que su interfaz (IRepositorioDocente, etc.) está desacoplada de la interfaz de usuario y de la lógica de negocio. Podría ser reutilizado por otro sistema que necesite leer datos de las tablas DOCENTE o LIQUIDACION.
+Calificación del Componente
+Probable: Es verificable que la operación guardarLiquidacion() cumple con la atomicidad..
+
+Independiente: El componente solo depende del driver de conexión a MySQL/MariaDB; no depende de las clases MotorDeCalculo o InterfazSIGEP.
+
+Adaptación Futura
+Si la institución decidiera cambiar la Base de Datos de MySQL a PostgreSQL, solo se necesitaría modificar o reemplazar el componente GestorDatos; el resto de la lógica del sistema (CoreCálculo) permanecería sin cambios.
+Especificación Detallada del Componente Integración 
+Identificación del componente
+
+Especificación
+Detalle
+Nombre 
+GeneradorInterfazSIGEP
+Responsabilidad
+Transformar objetos Liquidacion internos en un archivo de texto plano (TXT/CSV) que cumpla con el formato estricto del sistema SIGEP.
+Tipo
+Componente de Frontera/Integración.
+Origen
+Caso de Uso "Generar Archivo de Pago" (CU-04) y la clase InterfazSIGEP
+
+
+Especificación de la interfaz 
+
+Elemento
+Especificación
+Firma del Método Principal
+public function generarArchivo(array $liquidacionesAprobadas, string $rutaSalida): string;
+Entrada
+$liquidacionesAprobadas: Array de objetos Liquidacion completos. $rutaSalida: Ubicación local/servidor donde guardar.
+Salida
+string: Ruta completa del archivo generado.
+Excepciones
+LiquidacionNoAprobadaException: Si se intenta exportar una liquidación que no tiene estado "Aprobada". ErrorFormatoSIGEPException: Si un campo excede la longitud máxima requerida.
+Precondiciones
+Todas las liquidaciones en el array tienen el estado "Aprobada".
+Postcondiciones
+El archivo se guarda con codificación de caracteres y separadores correctos.
+
+
+Diseño procedimental detallado
+Diagrama de actividades UML
+Tabla de Decisión
+
+Condición
+Campo [Monto] > Longitud Máx
+Campo [ID Docente] No Numérico
+Liquidación Estado ≠ Aprobada
+Acción
+C1
+Si
+No
+No
+Lanzar ErrorFormatoSIGEPException (Falla de longitud).
+C2
+No
+Si
+No
+Lanzar ErrorFormatoSIGEPException (Falla de tipo).
+C3
+No
+No
+Si
+Lanzar LiquidacionNoAprobadaException
+C4
+No
+No
+No
+Proceder al Formateo y Escritura.
+
+
+Pseudocódigo
+
+
+Fuentes persistentes de datos
+
+Tabla Relacionada
+Propósito del componente
+Relación
+LIQUIDACION
+Lectura de los totales (totalNeto) y metadatos.
+Lee Múltiples.
+CONCEPTO_CALCULO
+Lectura de los montos detallados para el desglose en el archivo.
+Lee Múltiples.
+
+
+modelo de comportamiento
+Diagrama de estados
+Diagrama de Despliegue
+Reutilización y diseño basado en componentes
+
+Potencial de Reutilización
+Si el gobierno cambiara su sistema de nómina de SIGEP a otro, este componente podría ser reemplazado por un nuevo GeneradorInterfaz sin modificar el CoreCálculo o el GestorDatos.
+Calificación del Componente
+Probable: El componente es fácilmente probable mediante la inyección de objetos Liquidacion y la verificación del contenido del archivo de salida generado contra un estándar conocido.
+Adaptación Futura
+Si el formato de SIGEP cambiara (ej. de CSV a XML), solo se modifica la lógica interna de la función construirLinea(); la interfaz pública (generarArchivo()) se mantendría estable.
+
+
+
+
+
+
+
+
+
+
+
+Capitulo VIII: Diseño de la interfaz de usuario
+Análisis de la interfaz
+Análisis del usuario
+
+Categoría de Usuario
+Perfil
+Necesidades Clave
+Administrador de Nómina (Principal)
+Personal con experiencia media en sistemas y alto conocimiento normativo.
+Exactitud y Trazabilidad total (RNF-04.03), eficiencia en el procesamiento masivo (CU-01), reportes detallados.
+Jefe de Departamento (Supervisor)
+Supervisor con acceso esporádico.
+Vista resumida de estados, validación y Aprobación de cierres de período (CU-03)
+Docente (Usuario Final)
+Acceso de lectura y consulta.
+Consulta fácil de liquidaciones y Comprobantes individuales (RF-04.01).
+
+
+Análisis de la Tarea
+
+Categoría de Tarea
+Frecuencia
+Propósito / Impacto
+Primaria
+Mensual
+Ejecutar la función principal del sistema: generar la liquidación.
+Secundaria
+Diario / Esporádico
+Mantenimiento, consulta histórica y tareas de apoyo.
+Crítica
+Condicional
+Tareas de alto riesgo o que requieren máxima autoridad.
+
+
+
+
+
+Tarea Primaria: Procesar Nómina Masiva (CU-01)
+
+Validación Previa: Seleccionar período → Ejecutar Validación de Datos.
+Ejecución: Seleccionar Opción → [ EJECUTAR SIMULACIÓN ] o [ PROCESAR NÓMINA ].
+Monitoreo: Observar el Log de Procesamiento y la Barra de Progreso.
+Revisión: Analizar Reporte de Observaciones (Registros con errores).
+
+Tareas Secundarias (Flujos de Apoyo y Mantenimiento)
+
+Gestión y Consulta Histórica
+
+
+
+    Objetivo: Permitir al Administrador consultar y obtener comprobantes de períodos pasados.
+
+    Diseño de la Interfaz:
+
+        Filtros: Pantalla con filtros por Período, RDA o Nombre del Docente.
+
+        Resultado: Tabla paginada de Liquidaciones (Capa 3: GestorDatos) con el estado de pago.
+
+        Acción: Botón [ Descargar Comprobante (PDF) ] (Usa la lógica del componente GeneradorInterfazSIGEP para generar la boleta detallada RF-04.01).
+
+2. Mantenimiento de Parámetros Salariales
+
+    Objetivo: Permitir la configuración y activación de una nueva versión de una ReglaNormativa (CU-02).
+
+    Diseño de la Interfaz:
+
+        Vista: Formulario con campo de texto grande y código para ingresar la fórmula (CoreCálculo).
+
+        Acción Crítica: Botón [ VALIDAR SINTAXIS ]. Esto ejecuta la verificación del AdministradorReglas antes de que el usuario pueda guardar.
+
+        Historial: Tabla secundaria que muestra todas las id_version anteriores y sus fechas de vigencia.
+
+3. Generación de Reportes
+
+    Objetivo: Generar archivos de datos para auditoría o contabilidad.
+
+    Diseño de la Interfaz:
+
+        Tipos de Reporte: Lista de plantillas (ej. Reporte de Totales por Categoría, Log de Auditoría).
+
+        Parámetros: Selectores de Período y Rango de Fechas.
+
+        Acción: Botón [ Exportar (Excel/CSV) ].
+
+C. Tareas Críticas (Flujos de Control y Excepción)
+
+Estas tareas requieren un diseño de interfaz que minimice el riesgo y enfatice la seguridad.
+1. Aprobación y Cierre de Período (CU-03)
+
+    Objetivo: Permitir al Jefe de Departamento autorizar que el archivo sea enviado al SIGEP.
+
+    Diseño de la Interfaz:
+
+        Acceso Restringido: El botón [ APROBAR Y CERRAR NÓMINA ] solo es visible si el usuario tiene el Rol de Jefe/U. Financiera (Control de Acceso).
+
+        Doble Confirmación: Al hacer clic, se debe mostrar una ventana modal que requiera la re-introducción de la contraseña o un código de seguridad, junto con una casilla de verificación (checkbox) que confirme la aceptación del riesgo.
+
+        Bloqueo: Una vez aprobado, el sistema bloquea cualquier modificación a las Liquidaciones de ese período.
+
+2. Corrección de Datos del Docente
+
+    Objetivo: Corregir los 5 casos de "observación" identificados en la Tarea Primaria.
+
+    Diseño de la Interfaz:
+
+        Navegación: El reporte de errores debe tener un enlace directo ("Corregir Ficha") a la pantalla de edición del Docente correspondiente.
+
+        Focus Visual: La interfaz de edición del Docente debe resaltar en color (ej. rojo) el campo que causó el error de validación (ej. falta de número de cuenta bancaria).
+Análisis del ambiente
+Lugar y Hardware: Oficinas administrativas, prioridad en pantallas de escritorio y navegadores modernos, dada la naturaleza transaccional de los datos.
+Restricciones: El diseño debe manejar la alta carga laboral al cierre de mes, por lo que la interfaz debe ser rápida y con feedback constante.
+
+Modelos de la Interfaz
+Modelo
+Descripción 
+Modelo del Usuario
+La interfaz debe estar diseñada para guiar al Administrador a través de la secuencia de pasos, sin permitir saltos en el flujo crítico.
+Modelo Mental del Usuario
+"El sistema es la calculadora oficial de la normativa, pero yo soy el auditor." El diseño debe reforzar la confianza mediante logs detallados y reportes de auditoría.
+Modelo de Diseño
+Interfaz Vue.js (Diseño de Implementación 6.4) con una estructura secuencial y retroalimentación visible para el proceso masivo.
+Modelo de Implementación
+Uso de autenticación por roles (Administrador/Jefe) para habilitar/deshabilitar botones.
+
+
+Principios de diseño aplicados
+Se aplican las "Reglas Doradas" de la usabilidad 
+Regla 1: Dejar el Control al Usuario (Libertad)
+Botón "Simular": Permite al Administrador controlar y verificar el resultado del CoreCálculo antes de tomar la acción irreversible de procesamiento real.
+
+Historial y Deshacer: Acceso completo a procesamientos previos, permitiendo anular o revertir una liquidación si aún no se ha generado la InterfazSIGEP.
+Regla 2: Reducir la Carga de Memoria (Simplicidad)
+Estados Visuales: Uso de iconos y colores para interpretar el estado del sistema de forma inmediata, reduciendo la necesidad de leer texto.
+Valores por Defecto: Selección automática del período actual y carga de la última ReglaNormativa vigente.
+Regla 3: Hacer la Interfaz Consistente
+Navegación Unificada: Menú lateral fijo de Vue.js que provee un punto de acceso constante.
+Terminología: Uso consistente de términos técnicos de la nómina ("Período", "Concepto de Cálculo", "Liquidación") en todo el sistema.
+
+Diseño detallado de la interfaz
+Plantilla de Pantalla: "Procesar Nómina Mensual"
+Este diseño se enfoca en la visibilidad del estado y el flujo de trabajo:
+Dashboard de Estado: Bloques de información visual que responden a la pregunta: "¿Estamos listos para procesar?" (Empleados activos, datos validados, reglas vigentes).
+Botones Clave: Separación clara entre [ EJECUTAR SIMULACIÓN ] (seguro) y [ PROCESAR NÓMINA ] (acción crítica).
+Diseño para Manejo de Errores
+Validación Previa: La acción [ VALIDAR DATOS ] se ejecuta antes del cálculo, usando el GestorDatos para identificar registros de Docente incompletos o inválidos.
+Log Detallado: Un log en tiempo real informa el progreso del CoreCálculo, mejorando la percepción de los tiempos de respuesta.
+
+
+
+
+Prototipo y evaluación
+Prototipo
+Evaluación	
+El diseño de la interfaz se valida mediante un proceso iterativo.
+
+
+Fase
+Objetivo
+Resultado Esperado
+Prototipo de Baja Fidelidad
+Validar el flujo de trabajo y la terminología con los Administradores.
+Ajuste del flujo de pasos 
+Evaluación de Usabilidad
+Evaluar la eficiencia y satisfacción del usuario con el Prototipo de Alta Fidelidad.
+Confirmar que el Administrador puede completar el CU-01 en tiempo y sin errores críticos.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Capítulo XV: Implementación
+Entorno de Desarrollo y Configuración
+Se documenta la configuración del ambiente de trabajo utilizando el stack definido: Vue.js, PHP y MySQL/MariaDB a través de XAMPP.
+Configuración del Servidor Local
+Detalle de cómo se instaló y configuró el paquete XAMPP (Apache, MySQL/MariaDB y PHP) en la máquina de desarrollo.
+Herramientas de Desarrollo
+Listado de los entornos de desarrollo integrados (IDE) utilizados (ej. Visual Studio Code, PHPStorm) y las herramientas de gestión de frontend (ej. Node.js y npm/yarn para la instalación de dependencias de Vue.js).
+Control de Versiones
+Uso de Git para el control de versiones del código fuente, especificando el repositorio remoto (ej. GitHub o GitLab) utilizado para la colaboración y respaldo.
+Desarrollo de la Capa de Datos (Capa 3)
+Se describe la creación física de la base de datos y su interacción inicial.
+Creación de la Base de Datos
+Descripción del proceso de creación de la base de datos en MySQL/MariaDB.
+Implementación de Tablas
+Ejecución del código SQL DDL (Data Definition Language) para crear las tablas definidas en el MER (6.2): DOCENTE, LIQUIDACION, REGLA_NORMATIVA, CONCEPTO_CALCULO, etc., asegurando las llaves primarias y foráneas.
+Carga Inicial de Datos
+Descripción de cómo se cargaron los datos iniciales de prueba (ej. datos de 10 Docentes y 5 ReglasNormativas para la prueba).
+
+
+Implementación de Componentes (Capa 2)
+Se detalla la codificación de los componentes de PHP, siguiendo el Diseño a Nivel de Componentes (Capítulo VII).
+Implementación del GestorDatos (C7.2) 
+Codificación de las clases de repositorios (IRepositorioDocente, etc.) para manejar la conexión a la base de datos y el mapeo de objetos PHP a tablas relacionales.
+Implementación del CoreCálculo (C7.1)
+Codificación de la clase MotorDeCalculo y ReglaNormativa, enfocándose en la implementación del método evaluarFormula() y las funciones de validación de sintaxis para las fórmulas.
+Implementación del GeneradorInterfazSIGEP (C7.3) 
+Codificación de la clase responsable de formatear los datos en el string de texto plano y gestionar la escritura de archivos en el sistema operativo.
+Implementación de la Interfaz de Usuario (Capa 1)
+Se describe la construcción del frontend utilizando Vue.js, basándose en el Diseño de Interfaz (Capítulo VIII).
+Configuración de la Aplicación Vue.js
+Creación inicial del proyecto Vue.js, definición de rutas (Vue Router) y configuración de las dependencias necesarias (ej. para gestión de estado o componentes visuales).
+Desarrollo de la Interfaz del Administrador
+Implementación de los componentes de Vue.js para la pantalla "Procesar Nómina Mensual" (4.1), incluyendo la barra de progreso, el log de estado y la lógica para el botón "Simular".
+Desarrollo de la Interfaz del Docente
+Implementación del módulo de consulta, permitiendo al Docente buscar su liquidación histórica y descargar el comprobante.
+
+Integración del Sistema
+Conexión Backend-Frontend
+Descripción de cómo el frontend (Vue.js) se comunica con el backend (PHP) (ej. mediante endpoints RESTful API).
+Pruebas de Humo (Smoke Testing)
+Se describe la primera prueba de integración básica para verificar que la arquitectura completa funcione (ej. "Probar que al hacer clic en 'Iniciar Sesión', la Capa 1 se conecta a la Capa 2, que usa la Capa 3 para validar el usuario").
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Capítulo XV: Conclusiones y Recomendaciones
+Las conclusiones deben reafirmar que el sistema SISEP-NG cumple con los objetivos de negocio y técnicos establecidos en la fase de Análisis.
+Conclusiones del proyecto
+Cumplimiento de los Objetivos y requisitos 
+Objetivo Principal (Exactitud): Se concluye que el Diseño del CoreCálculo (C7.1) y la implementación del Motor de Cálculo aseguran la Exactitud del Cálculo (RF-02.04). Esto se logró mediante la separación de la lógica en un componente de reglas externas (ReglaNormativa), facilitando la verificación precisa de las fórmulas salariales del magisterio.
+
+Configurabilidad (RF-02.01): El diseño del componente AdministradorReglas permite a los usuarios administrativos actualizar y registrar la vigencia de las fórmulas sin modificar el código fuente, garantizando que el sistema es configurable y se adapta a la normativa cambiante.
+
+Interoperabilidad (RF-03.01): La implementación del componente GeneradorInterfazSIGEP (C7.3) resuelve el requisito de integración, generando un archivo de pago con el formato preciso requerido por el sistema externo SIGEP.
+
+Logros del Diseño Arquitectónico
+Arquitectura Sólida: El uso de una Arquitectura de Tres Capas con PHP (Lógica) y Vue.js (Presentación) demostró ser una elección adecuada, permitiendo el desacoplamiento de la lógica de negocio del almacenamiento de datos.
+
+Mantenibilidad (RNF-04.02): La estructura del proyecto en componentes (Capítulo VII) y el uso de MySQL/MariaDB a través de un GestorDatos (C7.2) específico, asegura que los cambios futuros en la base de datos no afecten la Lógica de Cálculo central.
+
+Logros de Usabilidad
+Diseño Centrado en el Usuario: El Diseño de Interfaz (Capítulo VIII), basado en el Análisis de Tarea, proporciona un flujo de trabajo claro y consistente para el Administrador de Nómina. El uso de botones de Simulación y sistemas de Doble Confirmación en tareas críticas reduce el riesgo de errores en la operación real.
+Recomendaciones
+Integración de Servicios Web (Escalabilidad): Se recomienda evolucionar la InterfazSIGEP de un simple generador de archivos a una comunicación a través de servicios web (API REST/SOAP), si el sistema SIGEP lo permite en el futuro. Esto eliminaría el riesgo de errores en la transferencia manual de archivos.
+
+Módulo de Novedades y Ausencias: Desarrollar un módulo específico para el registro automatizado de novedades (ausencias, licencias médicas, sanciones) con impacto directo en el CoreCálculo.
+
+Despliegue a Producción (DevOps): Implementar la Contenerización con Docker (propuesta en 6.4) para facilitar el despliegue del sistema a un entorno de producción dedicado y asegurar la Alta Disponibilidad y Escalabilidad del sistema.
+
+Pruebas de Rendimiento: Realizar pruebas de carga rigurosas para verificar que el CoreCálculo puede mantener el tiempo de respuesta definido (< 2 minutos) ante un aumento significativo en el número de docentes (ej. 10,000 o más).
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Bibliografía
+Sistema UGPSEP-SI (SISEP) - ugpsep.minedu.gob.bo
+Ingeniería de software Un enfoque práctico Séptima Edición - Roger S. Pressman
+Modelo en Cascada - https://blog.ganttpro.com/es/metodologia-de-cascada/
+Iso 25010 - https://iso25000.com/index.php/normas-iso-25000/iso-25010?start=5
+Ministerio de educación - https://es.wikipedia.org/wiki/Ministerio_de_Educaci%C3%B3n_(Bolivia)
+¿Cuánto gana un profesor? https://profesdebolivia.com/cuanto-gana-un-profesor-en-bolivia/
+Fowler, M. ( 3ª Edición). UML Distilled: A Brief Guide to the Standard Object Modeling Language. Addison-Wesley.
+Rumbaugh, J., Jacobson, I., & Booch, G. (2ª Edición). El Lenguaje Unificado de Modelado: Guía de Usuario. Addison-Wesley.
+
+
+
+
+Anexos
+Sistema Sisep
+
+
+Boleta de Pago (Tapar Datos)
+
+Entrevistas 
+A. Entrevista con el Administrador de Nóminas (UGPSEP-SI)
+Objetivo: Identificar los puntos de dolor en el proceso de cálculo manual, la fragilidad técnica y la dependencia de conocimientos especializados.
+Pregunta Clave
+Propósito
+Respuesta Simulada
+¿Qué es lo más tedioso o lo que más tiempo le consume de su trabajo mensual?
+Identificar la actividad que requiere mayor automatización (el cuello de botella).
+"La parte más tediosa es la conciliación de datos. Sacamos la información de ítems del UGPSEP-SI, pero debemos validar manualmente con las planillas de asistencia y las licencias. El cálculo en Excel, aunque lo dominamos, es lento; nos toma casi dos semanas generar la planilla final."
+¿Qué trabajos realiza manualmente porque el sistema UGPSEP-SI no puede hacerlos?
+Confirmar la ausencia del Motor de Cálculo Normativo y la necesidad de un nuevo sistema.
+"Todo el cálculo de la liquidación es manual. El UGPSEP-SI solo es un registro de personal. Aplicar el Escalafón, calcular el RC-IVA con las deducciones específicas y los bonos por antigüedad requiere actualizar las fórmulas en una matriz de Excel de miles de líneas. El sistema actual no es confiable para eso."
+¿Cuántas planillas o archivos debe manipular manualmente para realizar el cálculo de un mes?
+Cuantificar la complejidad y la propensión al error (Justificación Operativa).
+"Tenemos que manejar al menos tres archivos Excel maestros, además del archivo de entrada del UGPSEP-SI y el de salida. Si un colega introduce un error en una fórmula o se equivoca en la digitación del RDA de un docente, todo el lote de pagos se va con error."
+Si hay un cambio en la normativa (ej. un reajuste salarial), ¿cuánto tiempo le toma actualizar el proceso?
+Medir la Capacidad de Respuesta a Cambios Normativos (actualmente 4-6 semanas).
+"Nos paraliza. Dependemos del personal técnico para entender cómo se aplica la nueva ley en Excel, y luego hay que replicar esa fórmula en todos los archivos. Puede tomarnos un mes dejar la planilla lista y sin errores, lo que causa el retraso del pago."
+
+
+
+
+
+
+
+

@@ -1,0 +1,216 @@
+@startuml PROCESO_NOMINA
+!theme plain
+title FLUJO DE PROCESAMIENTO DE NÓMINA
+
+start
+
+:RRHH accede al sistema;
+:Selecciona "Procesar Nómina";
+
+:Ingresa período (YYYY-MM);
+note right
+  Validación:
+  • Formato válido
+  • No procesado anteriormente
+  • Antes de corte de mes
+end note
+
+:Crea registro en tabla NOMINAS
+estado = "pendiente";
+
+:Obtiene lista de EMPLEADOS
+con estado = "activo";
+
+:Para cada empleado:
+• Obtiene escalafón
+• Obtiene salario_base;
+
+note right
+  SELECT * FROM empleados e
+  JOIN escalafones es
+  ON e.escalafon_id = es.id
+  WHERE e.estado = 'activo'
+end note
+
+:Obtiene CONCEPTOS SALARIALES
+activos del sistema;
+
+:Itera cada concepto:
+- Valida condiciones
+- Calcula bonificación o deducción
+- Suma totales;
+
+note right
+  Ejemplo para Empleado:
+  salario_base: 2800.00
+  
+  Bonificaciones:
+  - Antigüedad (5%): 140.00
+  - Zona Rural: 250.00
+  Total Bonif: 390.00
+  
+  Deducciones:
+  - AFP (10%): 280.00
+  - Renta (12.5%): 350.00
+  - Seguro: 50.00
+  Total Deduc: 680.00
+  
+  Salario Líquido = 2800 + 390 - 680 = 2510
+end note
+
+:Crea registro DETALLE_NOMINA
+con todos los cálculos;
+
+note right
+  INSERT INTO detalles_nomina
+  (nomina_id, empleado_id,
+   salario_base,
+   total_bonificaciones,
+   total_deducciones,
+   salario_liquido,
+   desglose)
+end note
+
+:Genera COMPROBANTE
+en HTML y PDF;
+
+note right
+  Contenido del comprobante:
+  • Datos del empleado
+  • Periodo
+  • Desglose de conceptos
+  • Salario líquido
+  • Firma digital
+  • Código QR (opcional)
+end note
+
+:¿Todos los empleados procesados?;
+if (No) then
+  :Siguiente empleado;
+  note left
+    Vuelve al paso anterior
+    para el próximo empleado
+  end note
+  goto empleado_loop
+  label empleado_loop
+else (Sí)
+  :Calcula MONTO_TOTAL;
+  :Actualiza NOMINA
+  estado = "completado";
+endif
+
+:Finanzas accede a revisar;
+:Revisa detalle de nómina;
+
+if (¿Autorizar?) then (Sí)
+  :Actualiza estado
+  nomina.estado = "autorizada";
+  :Crea comprobantes firmados;
+  :Notifica a empleados;
+else (No)
+  :Ingresa motivo de rechazo;
+  :Actualiza estado
+  nomina.estado = "rechazada";
+  :Notifica a RRHH;
+  stop
+endif
+
+:Auditor realiza auditoría;
+:Valida:
+  - Sumas correctas
+  - Empleados válidos
+  - Documentación completa;
+
+note right
+  Verificaciones:
+  • Sumatoria de conceptos
+  • Consistencia con escalafones
+  • Comparativa con período anterior
+  • Rango de variación
+  • Empleados inactivos no incluidos
+end note
+
+if (¿Auditoría OK?) then (Sí)
+  :Firma auditoría;
+  note right
+    registro_auditoria:
+    • usuario: auditor
+    • tipo: aprobado
+    • fecha: now()
+    • observaciones: ""
+  end note
+else (Hay inconsistencias)
+  :Registra observaciones;
+  note right
+    registro_auditoria:
+    • usuario: auditor
+    • tipo: observación
+    • fecha: now()
+    • observaciones: [...]
+  end note
+  stop
+endif
+
+:Sistema genera SIGEP
+(Formato para autoridades);
+
+:Genera REPORTES
+(Excel, PDF, CSV);
+
+note right
+  Reportes disponibles:
+  • Nómina por empleado
+  • Consolidado por departamento
+  • Consolidado por nivel
+  • Conceptos por periodo
+  • Comparativas mensuales
+  • Resumen financiero
+end note
+
+:Empleados descargan
+COMPROBANTE personal;
+
+note right
+  Cada empleado ve:
+  • Su boleta de pago
+  • Desglose de conceptos
+  • Salario líquido
+  • Información bancaria
+end note
+
+:FINANZAS autoriza pago;
+:Genera archivo de transferencia
+(texto para banco);
+
+note right
+  Formato SIGEP:
+  • Código de banco
+  • Número de cuenta
+  • Monto
+  • Cédula del empleado
+  • Nombre del empleado
+  • Referencia de pago
+end note
+
+:Se registra en COMPROBANTES
+transacción realizada;
+
+:Envía confirmación de pago
+a empleados vía email;
+
+:Se registra en LOGS
+auditoría completa del proceso;
+
+stop
+
+note bottom
+  ESTADOS FINALES:
+  ✓ Nómina completada
+  ✓ Comprobantes generados
+  ✓ Auditoría realizada
+  ✓ Pagos autorizados
+  ✓ Banco notificado
+  ✓ Empleados informados
+end note
+
+@enduml

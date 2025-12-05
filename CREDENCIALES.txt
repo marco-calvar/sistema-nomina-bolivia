@@ -1,0 +1,84 @@
+╔═══════════════════════════════════════════════════════════════════╗
+║  SISTEMA DE PAGOS DE SALARIOS DEL PERSONAL DEL MAGISTERIO        ║
+║                        DE EDUCACIÓN - BOLIVIA                     ║
+║                    CREDENCIALES DE PRUEBA                         ║
+╚═══════════════════════════════════════════════════════════════════╝
+
+⚠️  IMPORTANTE: Estas credenciales son SOLO para desarrollo y prueba.
+    En producción, utiliza credenciales seguras y único que el administrador
+    debe conocer.
+
+═══════════════════════════════════════════════════════════════════════
+
+👤 ADMINISTRADOR DEL SISTEMA
+   ├─ Email: admin@magisterio.bo
+   ├─ Contraseña: password
+   └─ Permisos: Acceso completo a todas las funciones
+
+═══════════════════════════════════════════════════════════════════════
+
+📋 RECURSOS HUMANOS (RRHH)
+   ├─ Email: rrhh@magisterio.bo
+   ├─ Contraseña: password
+   └─ Permisos: Gestión de empleados, procesamiento de nómina, parámetros
+
+═══════════════════════════════════════════════════════════════════════
+
+💰 FINANZAS
+   ├─ Email: finanzas@magisterio.bo
+   ├─ Contraseña: password
+   └─ Permisos: Autorizar nóminas, generar SIGEP, reportes financieros
+
+═══════════════════════════════════════════════════════════════════════
+
+🔍 AUDITORÍA
+   ├─ Email: auditor@magisterio.bo
+   ├─ Contraseña: password
+   └─ Permisos: Auditoría, validación de datos, reportes
+
+═══════════════════════════════════════════════════════════════════════
+
+👥 EMPLEADOS DE PRUEBA
+   Contraseña (todos): password
+   
+   1. juan.carlos.garcia.lopez@magisterio.bo
+   2. maria.elena.rodriguez.perez@magisterio.bo
+   3. roberto.flores.mendoza@magisterio.bo
+   4. patricia.sanchez.vargas@magisterio.bo
+   5. luis.alberto.morales.gutierrez@magisterio.bo
+
+═══════════════════════════════════════════════════════════════════════
+
+🚀 CÓMO ACCEDER
+   1. Abre http://localhost:8000 en tu navegador
+   2. Usa cualquiera de las credenciales anteriores
+   3. Verás el panel correspondiente a tu rol
+
+═══════════════════════════════════════════════════════════════════════
+
+✨ CARACTERÍSTICAS DEL SISTEMA
+
+   ✓ Autenticación por roles
+   ✓ Gestión de empleados (RRHH)
+   ✓ Procesamiento de nóminas (RRHH)
+   ✓ Autorización de nóminas (Finanzas)
+   ✓ Auditoría y validación (Auditor)
+   ✓ Generación de SIGEP (Finanzas)
+   ✓ Gestión de usuarios (Admin)
+   ✓ Roles y permisos (Admin)
+   ✓ Estadísticas en tiempo real (Admin)
+   ✓ Reportes del sistema (Admin) ← NUEVO
+   ✓ Logs del sistema (Admin)
+   ✓ Salud del sistema (Admin)
+   ✓ Respaldo de base de datos (Admin)
+
+═══════════════════════════════════════════════════════════════════════
+
+📝 NOTAS IMPORTANTES
+
+   • Todas las contraseñas son "password" en pruebas
+   • El sistema usa SQLite (database/database.sqlite)
+   • Cambiar usuarios/permisos: Admin > Gestionar Usuarios
+   • Los datos persisten entre reinicios
+
+═══════════════════════════════════════════════════════════════════════

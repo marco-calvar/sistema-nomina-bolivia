@@ -1,0 +1,229 @@
+@startuml SISTEMA_NOMINAS_BD
+!theme plain
+skinparam linetype ortho
+skinparam classBackgroundColor #FFFFFF
+skinparam classBorderColor #333333
+skinparam arrowColor #333333
+
+' ==================== ENTIDADES PRINCIPALES ====================
+
+entity "users" as users {
+  *id : BIGINT <<generated>>
+  --
+  *name : VARCHAR(255)
+  *email : VARCHAR(255) <<unique>>
+  email_verified_at : TIMESTAMP
+  *password : VARCHAR(255)
+  remember_token : VARCHAR(100)
+  *role_id : BIGINT <<FK>>
+  created_at : TIMESTAMP
+  updated_at : TIMESTAMP
+}
+
+entity "roles" as roles {
+  *id : BIGINT <<generated>>
+  --
+  *nombre : VARCHAR(255)
+  descripcion : TEXT
+  created_at : TIMESTAMP
+  updated_at : TIMESTAMP
+}
+
+entity "permisos" as permisos {
+  *id : BIGINT <<generated>>
+  --
+  *nombre : VARCHAR(255)
+  descripcion : TEXT
+  created_at : TIMESTAMP
+  updated_at : TIMESTAMP
+}
+
+entity "role_permiso" as role_permiso {
+  *id : BIGINT <<generated>>
+  --
+  *role_id : BIGINT <<FK>>
+  *permiso_id : BIGINT <<FK>>
+  created_at : TIMESTAMP
+  updated_at : TIMESTAMP
+  ==
+  unique(role_id, permiso_id)
+}
+
+entity "escalafones" as escalafones {
+  *id : BIGINT <<generated>>
+  --
+  *nombre : VARCHAR(255)
+  *nivel : INT <<unique>>
+  *salario_base : DECIMAL(10,2)
+  descripcion : TEXT
+  created_at : TIMESTAMP
+  updated_at : TIMESTAMP
+}
+
+entity "empleados" as empleados {
+  *id : BIGINT <<generated>>
+  --
+  *cedula : VARCHAR(20) <<unique>>
+  *nombre : VARCHAR(255)
+  *cargo : VARCHAR(255)
+  *escalafon_id : BIGINT <<FK>>
+  *salario_base : DECIMAL(10,2)
+  *fecha_ingreso : DATE
+  departamento : VARCHAR(255)
+  zona : VARCHAR(50)
+  *estado : ENUM
+  *user_id : BIGINT <<FK>>
+  created_at : TIMESTAMP
+  updated_at : TIMESTAMP
+}
+
+entity "conceptos_salariales" as conceptos {
+  *id : BIGINT <<generated>>
+  --
+  *nombre : VARCHAR(255)
+  *tipo : ENUM
+  valor : DECIMAL(10,2)
+  porcentaje : DECIMAL(5,2)
+  condiciones : JSON
+  *activo : BOOLEAN
+  created_at : TIMESTAMP
+  updated_at : TIMESTAMP
+}
+
+entity "nominas" as nominas {
+  *id : BIGINT <<generated>>
+  --
+  *periodo : VARCHAR(7) <<unique>>
+  fecha_procesamiento : DATETIME
+  usuario_procesa : BIGINT <<FK>>
+  *estado : ENUM
+  monto_total : DECIMAL(12,2)
+  empleados_procesados : INT
+  errores : JSON
+  created_at : TIMESTAMP
+  updated_at : TIMESTAMP
+}
+
+entity "detalles_nomina" as detalles {
+  *id : BIGINT <<generated>>
+  --
+  *nomina_id : BIGINT <<FK>>
+  *empleado_id : BIGINT <<FK>>
+  *salario_base : DECIMAL(10,2)
+  total_bonificaciones : DECIMAL(10,2)
+  total_deducciones : DECIMAL(10,2)
+  *salario_liquido : DECIMAL(10,2)
+  desglose : JSON
+  created_at : TIMESTAMP
+  updated_at : TIMESTAMP
+  ==
+  unique(nomina_id, empleado_id)
+}
+
+entity "comprobantes" as comprobantes {
+  *id : BIGINT <<generated>>
+  --
+  *detalle_nomina_id : BIGINT <<FK>>
+  *numero_comprobante : VARCHAR(255) <<unique>>
+  contenido_html : LONGTEXT
+  ruta_pdf : VARCHAR(255)
+  descargado_at : DATETIME
+  created_at : TIMESTAMP
+  updated_at : TIMESTAMP
+}
+
+' ==================== RELACIONES ====================
+
+users ||--o{ roles : "pertenece a"
+roles ||--o{ role_permiso : "tiene"
+permisos ||--o{ role_permiso : "asignado en"
+
+empleados }o--|| escalafones : "tiene nivel"
+empleados }o--|| users : "usuario asociado"
+
+nominas }o--|| users : "procesada por"
+nominas ||--o{ detalles : "contiene"
+empleados ||--o{ detalles : "aparece en"
+
+detalles ||--o{ comprobantes : "genera"
+
+' ==================== NOTAS ====================
+
+note right of users
+  Tabla de autenticación
+  9 registros activos
+  1 Admin + 1 RRHH + 1 Finanzas
+  + 1 Auditor + 5 Empleados
+end note
+
+note right of roles
+  5 roles del sistema:
+  • Administrador
+  • RRHH
+  • Finanzas
+  • Auditor
+  • Empleado
+end note
+
+note right of permisos
+  16 permisos específicos:
+  • ver_empleados
+  • crear_empleados
+  • editar_empleados
+  • procesar_nomina
+  • autorizar_nomina
+  • generar_sigep
+  • ver_auditoria
+  • etc...
+end note
+
+note right of escalafones
+  Niveles salariales:
+  Nivel 1: Maestro Rural
+  Nivel 2: Maestro Urbano
+  Nivel 3: Profesor
+  Nivel 4: Director
+end note
+
+note right of empleados
+  5+ empleados activos
+  Cada uno vinculado a:
+  • user (para login)
+  • escalafon (salario base)
+  • estado (activo/inactivo)
+end note
+
+note right of conceptos
+  Bonificaciones y deducciones:
+  • Bonif. Antigüedad
+  • Bonif. Titulación
+  • Bonif. Zona Rural
+  • Deduc. AFP
+  • Deduc. Renta
+end note
+
+note right of nominas
+  Procesamiento mensual
+  Estados:
+  • pendiente
+  • validando
+  • calculando
+  • completado
+  • error
+end note
+
+note right of detalles
+  Liquidación individual
+  por empleado en cada nómina
+  Contiene: base, bonif, deduc
+  y salario_liquido
+end note
+
+note right of comprobantes
+  Boletas de pago generadas
+  en HTML y PDF
+  Una por empleado
+  por cada nómina
+end note
+
+@enduml

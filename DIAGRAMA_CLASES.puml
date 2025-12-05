@@ -1,0 +1,332 @@
+@startuml SISTEMA_NOMINAS_COMPLETO
+!theme plain
+skinparam linetype ortho
+skinparam classBackgroundColor #FFFFFF
+skinparam classBorderColor #333333
+skinparam arrowColor #333333
+
+' ==================== MODELOS ELOQUENT ====================
+
+class User {
+  - id: int
+  - name: string
+  - email: string
+  - password: string
+  - role_id: int
+  + getRole(): Role
+  + hasPermiso(string): bool
+  + getEmpleado(): Empleado
+}
+
+class Role {
+  - id: int
+  - nombre: string
+  - descripcion: string
+  + getPermisos(): Collection<Permiso>
+  + tienePermiso(string): bool
+}
+
+class Permiso {
+  - id: int
+  - nombre: string
+  - descripcion: string
+}
+
+class RolePermiso {
+  - id: int
+  - role_id: int
+  - permiso_id: int
+}
+
+class Escalafon {
+  - id: int
+  - nombre: string
+  - nivel: int
+  - salario_base: decimal
+  + getEmpleados(): Collection<Empleado>
+}
+
+class Empleado {
+  - id: int
+  - cedula: string
+  - nombre: string
+  - cargo: string
+  - escalafon_id: int
+  - salario_base: decimal
+  - fecha_ingreso: date
+  - zona: string
+  - estado: enum
+  - user_id: int
+  + getUser(): User
+  + getEscalafon(): Escalafon
+  + getDetallesNomina(): Collection<DetalleNomina>
+  + calcularSalario(periodo): decimal
+}
+
+class Nomina {
+  - id: int
+  - periodo: string
+  - fecha_procesamiento: datetime
+  - usuario_procesa: int
+  - estado: enum
+  - monto_total: decimal
+  - empleados_procesados: int
+  - errores: json
+  + procesarNomina(): bool
+  + obtenerDetalles(): Collection<DetalleNomina>
+  + validar(): bool
+  + generar_sigep(): string
+  + exportarExcel(): void
+}
+
+class DetalleNomina {
+  - id: int
+  - nomina_id: int
+  - empleado_id: int
+  - salario_base: decimal
+  - total_bonificaciones: decimal
+  - total_deducciones: decimal
+  - salario_liquido: decimal
+  - desglose: json
+  + calcularBonificaciones(): decimal
+  + calcularDeducciones(): decimal
+  + generarComprobante(): Comprobante
+}
+
+class Comprobante {
+  - id: int
+  - detalle_nomina_id: int
+  - numero_comprobante: string
+  - contenido_html: text
+  - ruta_pdf: string
+  - descargado_at: datetime
+  + generarPDF(): string
+  + descargar(): void
+  + enviarEmail(): bool
+}
+
+class ConceptoSalarial {
+  - id: int
+  - nombre: string
+  - tipo: enum (bonificacion|deduccion)
+  - valor: decimal
+  - porcentaje: decimal
+  - condiciones: json
+  - activo: boolean
+  + calcular(empleado): decimal
+  + cumplleCondiciones(empleado): bool
+}
+
+' ==================== CONTROLADORES ====================
+
+class RRHHController {
+  + dashboard(): View
+  + empleados_index(): View
+  + empleados_create(): View
+  + empleados_store(Request): Response
+  + empleados_edit(int): View
+  + empleados_update(Request): Response
+  + empleados_destroy(int): Response
+  + nominas_listar(): View
+  + nominas_procesar(): View
+  + nominas_procesarStore(Request): Response
+  + nominas_detalle(int): View
+}
+
+class FinanzasController {
+  + dashboard(): View
+  + nominas_revision(): View
+  + nominas_autorizar(int): Response
+  + nominas_rechazar(int): Response
+  + generar_sigep(int): string
+  + historial(): View
+  + estadisticas(): View
+  + reportes(): View
+  + exportar(int): void
+}
+
+class AuditorController {
+  + dashboard(): View
+  + nominas_audit(): View
+  + empleado_verificacion(): View
+  + validar_consistencia(): View
+  + ver_logs(): View
+  + comparativas(): View
+  + reportes(): View
+  + exportar(): void
+}
+
+class AdminController {
+  + dashboard(): View
+  + usuarios_index(): View
+  + usuarios_create(): View
+  + usuarios_store(Request): Response
+  + usuarios_edit(int): View
+  + usuarios_update(Request): Response
+  + usuarios_destroy(int): Response
+  + usuarios_bloquear(int): Response
+  + usuarios_desbloquear(int): Response
+  + roles_permisos(): View
+  + estadisticas(): View
+  + logs(): View
+  + respaldar_bd(): void
+  + salud_sistema(): View
+}
+
+class DashboardController {
+  + index(): View|RedirectResponse
+}
+
+' ==================== MIDDLEWARE ====================
+
+class CheckPermiso {
+  + handle(Request, Closure): mixed
+  - validarPermiso(User, string): bool
+}
+
+class Authenticate {
+  + redirectTo(Request): string
+}
+
+' ==================== REQUESTS (FORM REQUESTS) ====================
+
+class StoreEmpleadoRequest {
+  + authorize(): bool
+  + rules(): array
+}
+
+class StoreUsuarioRequest {
+  + authorize(): bool
+  + rules(): array
+}
+
+class ProcessarNominaRequest {
+  + authorize(): bool
+  + rules(): array
+  + messages(): array
+}
+
+' ==================== SERVICES ====================
+
+class NominaService {
+  + procesarPeriodo(string): Nomina
+  + calcularEmpleado(Empleado, Nomina): DetalleNomina
+  + aplicarConceptos(Empleado, array): array
+  + generarSigep(Nomina): string
+  + exportarExcel(Nomina): string
+  + validarNomina(Nomina): array
+}
+
+class PermisionService {
+  + asignarPermisoARol(Role, Permiso): void
+  + revocarPermisoDeRol(Role, Permiso): void
+  + obtenerPermisosDeUsuario(User): Collection
+}
+
+class ReporteService {
+  + generarReporteRRHH(Nomina): string
+  + generarReporteFinanzas(Nomina): string
+  + generarReporteAuditoria(Nomina): string
+  + exportarPDF(string): string
+}
+
+' ==================== RELACIONES ====================
+
+User "1" --> "1" Role : pertenece a
+Role "1" --> "*" RolePermiso : tiene
+RolePermiso "*" --> "1" Permiso : asigna
+User "1" --> "0..1" Empleado : es
+
+Empleado "*" --> "1" Escalafon : tiene
+Empleado "1" --> "*" DetalleNomina : aparece en
+
+Nomina "1" --> "*" DetalleNomina : contiene
+DetalleNomina "1" --> "1" Comprobante : genera
+
+Nomina "1" --> "*" ConceptoSalarial : utiliza
+
+RRHHController --> Empleado : maneja
+RRHHController --> Nomina : gestiona
+FinanzasController --> Nomina : revisa
+AuditorController --> Nomina : audita
+AdminController --> User : administra
+AdminController --> Role : gestiona
+AdminController --> Permiso : asigna
+
+CheckPermiso --> User : valida
+CheckPermiso --> Role : revisa
+
+DashboardController --> RRHHController : redirecciona RRHH
+DashboardController --> FinanzasController : redirecciona Finanzas
+DashboardController --> AuditorController : redirecciona Auditor
+DashboardController --> AdminController : redirecciona Admin
+
+NominaService --> Nomina : procesa
+NominaService --> DetalleNomina : calcula
+NominaService --> ConceptoSalarial : aplica
+
+PermisionService --> Role : gestiona
+PermisionService --> Permiso : asigna
+
+ReporteService --> Nomina : genera reportes
+
+' ==================== DIAGRAMAS INTERNOS ====================
+
+note right of User
+  Autenticación Laravel
+  1 usuario por email
+  Vinculado a Role
+end note
+
+note right of RRHHController
+  Funcionalidades:
+  • CRUD Empleados
+  • Procesar Nóminas
+  • Ver historial
+  • Estadísticas RRHH
+end note
+
+note right of AdminController
+  Funcionalidades:
+  • CRUD Usuarios
+  • Gestionar Roles
+  • Asignar Permisos
+  • Estadísticas
+  • Logs del sistema
+  • Respaldar BD
+  • Salud del sistema
+end note
+
+note right of NominaService
+  Orquestación del
+  procesamiento de nóminas:
+  1. Validar datos
+  2. Calcular por empleado
+  3. Aplicar conceptos
+  4. Generar comprobantes
+  5. Exportar formatos
+end note
+
+note right of FinanzasController
+  Funcionalidades:
+  • Revisar nóminas
+  • Autorizar
+  • Rechazar
+  • Generar SIGEP
+  • Ver historial
+  • Estadísticas
+  • Exportar
+end note
+
+note right of AuditorController
+  Funcionalidades:
+  • Auditar nóminas
+  • Verificar empleados
+  • Validar consistencia
+  • Ver logs
+  • Comparativas
+  • Reportes
+  • Exportar datos
+end note
+
+@enduml

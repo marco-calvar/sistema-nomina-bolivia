@@ -1,0 +1,233 @@
+@startuml ARQUITECTURA_SISTEMA
+!theme plain
+title ARQUITECTURA DEL SISTEMA DE NÓMINAS
+
+package "🌐 CAPA PRESENTACIÓN (Frontend)" {
+  component [Login] as login
+  component [RRHH Dashboard] as rrhh_dash
+  component [Finanzas Dashboard] as fin_dash
+  component [Auditor Dashboard] as aud_dash
+  component [Admin Dashboard] as admin_dash
+  
+  component [Vistas Blade] as vistas
+  component [Bootstrap 5.3] as bootstrap
+  component [Bootstrap Icons] as icons
+}
+
+package "🔐 CAPA AUTENTICACIÓN" {
+  component [AuthController] as auth_controller
+  component [Middleware Auth] as auth_middleware
+  component [Middleware CheckPermiso] as check_permiso
+  component [SessionGuard] as session_guard
+}
+
+package "⚙️ CAPA LÓGICA (Controllers)" {
+  component [DashboardController] as dash_controller
+  component [RRHHController] as rrhh_controller
+  component [FinanzasController] as fin_controller
+  component [AuditorController] as aud_controller
+  component [AdminController] as admin_controller
+}
+
+package "🧠 CAPA SERVICIOS (Business Logic)" {
+  component [NominaService] as nomina_service
+  component [PermisionService] as permiso_service
+  component [ReporteService] as reporte_service
+  component [ComprobanteService] as comprobante_service
+}
+
+package "📊 CAPA MODELOS (Eloquent ORM)" {
+  component [User] as user_model
+  component [Role] as role_model
+  component [Permiso] as permiso_model
+  component [Empleado] as empleado_model
+  component [Nomina] as nomina_model
+  component [DetalleNomina] as detalle_model
+  component [Escalafon] as escalafon_model
+  component [ConceptoSalarial] as concepto_model
+  component [Comprobante] as comprobante_model
+}
+
+package "🗄️ CAPA DATOS" {
+  database "SQLite" as sqlite_db {
+    folder "Tablas" {
+      [users]
+      [roles]
+      [permisos]
+      [role_permiso]
+      [empleados]
+      [escalafones]
+      [conceptos_salariales]
+      [nominas]
+      [detalles_nomina]
+      [comprobantes]
+    }
+  }
+  
+  folder "Storage" {
+    component [Comprobantes PDF] as pdf_storage
+    component [Reportes Excel] as excel_storage
+    component [Logs] as logs_storage
+  }
+}
+
+package "🔧 CAPA INFRAESTRUCTURA" {
+  component [Rutas Web] as rutas_web
+  component [Configuración] as config
+  component [Providers] as providers
+  component [Middleware Stack] as middleware_stack
+}
+
+package "📦 DEPENDENCIAS EXTERNAS" {
+  component [Laravel 10] as laravel
+  component [Eloquent ORM] as eloquent
+  component [Blade Templates] as blade
+  component [Artisan CLI] as artisan
+}
+
+' ==================== CONEXIONES ====================
+
+' Frontend a Autenticación
+login --> auth_controller : credenciales
+auth_controller --> session_guard : genera sesión
+session_guard --> auth_middleware : valida
+
+' Frontend a Controllers
+rrhh_dash --> rrhh_controller : request
+fin_dash --> fin_controller : request
+aud_dash --> aud_controller : request
+admin_dash --> admin_controller : request
+login --> vistas : renderiza
+
+' Controllers a Middleware
+rrhh_controller --> check_permiso : valida permiso
+fin_controller --> check_permiso : valida permiso
+aud_controller --> check_permiso : valida permiso
+admin_controller --> check_permiso : valida permiso
+
+' Controllers a Services
+rrhh_controller --> nomina_service : procesa
+fin_controller --> nomina_service : revisa
+fin_controller --> reporte_service : genera
+aud_controller --> reporte_service : audita
+admin_controller --> permiso_service : gestiona
+
+' Services a Models
+nomina_service --> nomina_model : obtiene
+nomina_service --> detalle_model : crea
+reporte_service --> nomina_model : consulta
+comprobante_service --> comprobante_model : genera
+permiso_service --> role_model : modifica
+
+' Models a Database
+nomina_model --> sqlite_db : query
+detalle_model --> sqlite_db : query
+comprobante_model --> sqlite_db : query
+user_model --> sqlite_db : query
+role_model --> sqlite_db : query
+
+' Database a Storage
+sqlite_db --> pdf_storage : almacena
+sqlite_db --> excel_storage : almacena
+sqlite_db --> logs_storage : registra
+
+' Rutas y Config
+rutas_web --> rrhh_controller : /rrhh
+rutas_web --> fin_controller : /finanzas
+rutas_web --> aud_controller : /auditor
+rutas_web --> admin_controller : /admin
+middleware_stack --> auth_middleware : aplica
+middleware_stack --> check_permiso : aplica
+
+' Bootstrap y Laravel
+bootstrap -.-> vistas : estilos
+blade -.-> vistas : engine
+eloquent -.-> nomina_model : ORM
+laravel -.-> rrhh_controller : framework
+
+' Vistas
+vistas --> bootstrap : usa
+vistas --> icons : usa
+
+note right of auth_middleware
+  Verifica que el usuario
+  esté autenticado
+  Si no: redirige a login
+end note
+
+note right of check_permiso
+  Verifica que el usuario
+  tenga el permiso necesario
+  Si no: error 403
+end note
+
+note right of nomina_service
+  Orquesta el procesamiento
+  de nóminas:
+  • Validaciones
+  • Cálculos
+  • Generación
+end note
+
+note bottom of sqlite_db
+  Base de datos SQLite
+  Ubicación: database/database.sqlite
+  9 tablas + relaciones
+  Backups automáticos
+end note
+
+note bottom of storage
+  Almacenamiento local
+  • PDFs: storage/app/public/comprobantes/
+  • Excel: storage/app/exports/
+  • Logs: storage/logs/
+end note
+
+' ==================== DIAGRAMA DE FLUJO DE ROLES ====================
+
+rectangle "FLUJO POR ROL" {
+  rectangle "Admin" {
+    frame "Acceso" {
+      [/admin/dashboard]
+      [/admin/usuarios]
+      [/admin/roles-permisos]
+      [/admin/estadisticas]
+    }
+  }
+  
+  rectangle "RRHH" {
+    frame "Acceso" {
+      [/rrhh/dashboard]
+      [/rrhh/empleados]
+      [/rrhh/nominas]
+      [/rrhh/procesamiento]
+    }
+  }
+  
+  rectangle "Finanzas" {
+    frame "Acceso" {
+      [/finanzas/dashboard]
+      [/finanzas/nominas-revision]
+      [/finanzas/autorizar]
+      [/finanzas/sigep]
+    }
+  }
+  
+  rectangle "Auditor" {
+    frame "Acceso" {
+      [/auditor/dashboard]
+      [/auditor/nominas-audit]
+      [/auditor/validacion]
+      [/auditor/reportes]
+    }
+  }
+  
+  rectangle "Empleado" {
+    frame "Acceso" {
+      [/dashboard]
+      [/comprobantes]
+    }
+  }
+}
+
+@enduml
